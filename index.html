@@ -3,18 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{const p=JSON.parse(localStorage.getItem("prefs")||"{}"),c=document.documentElement.classList;if(p.bg==="light")c.add("light");if(p.size>0)c.add("s"+p.size);if(p.gap==="1")c.add("gap")}catch{}</script>
 <meta name="theme-color" content="#000000">
-<title>פרויקט גמר: גילוי ירי במכ"ם</title>
+<title>פרויקט גמר: גילוי ירי במכ&quot;ם</title>
+<meta name="description" content="גילוי ועקיבה אחר ירי באמצעות מכ&quot;ם ב-94GHz. שלבי הפרויקט, תוצאות הניסויים והמצגות. אוניברסיטת אריאל.">
 <meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://itayamrani1.github.io/gunshot-radar/">
+<meta property="og:title" content="פרויקט גמר: גילוי ירי במכ&quot;ם">
+<meta property="og:description" content="גילוי ועקיבה אחר ירי באמצעות מכ&quot;ם ב-94GHz. שלבי הפרויקט, תוצאות הניסויים והמצגות. אוניברסיטת אריאל.">
+<meta property="og:image" content="https://itayamrani1.github.io/gunshot-radar/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="פרויקט גמר: גילוי ירי במכ&quot;ם">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--band:#000;--mint:#12382a;--sand:#40300a;--teal:#8cc8ee;--bg:#000;--panel:#12161b;--ink:#e9edf2;--sub:#b0bac5;--line:#2c343d;--edge:#6b7783;--act:#94cdf0;--bad:#f2a79f}
-html{background:#000}
+html{background:var(--bg)}
+html.light{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}html.light .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}html.light .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}html.light .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}html.light .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}html.light .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}html.light .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
 .c0{--c:#94cdf0;--t:#10171a;--e:#2f424d}.c1{--c:#82d3c1;--t:#0e1715;--e:#2a443e}.c2{--c:#f5ab95;--t:#1b1310;--e:#4e3730}.c3{--c:#bfe39d;--t:#151911;--e:#3d4932}.c4{--c:#ebc764;--t:#1a160b;--e:#4b4020}.c5{--c:#f0a5c4;--t:#1a1216;--e:#4d353f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}html.big{zoom:1.2}
+html{scroll-padding-top:70px;--z:1}html.s1{zoom:1.2;--z:1.2}html.s2{zoom:1.45;--z:1.45}
+html.gap body{line-height:1.95;letter-spacing:.025em;word-spacing:.12em}html.gap :is(p,dd,li){margin-block-end:.35em}
 .skip{position:absolute;inset-inline-start:12px;top:-80px;background:var(--act);color:var(--bg);padding:10px 18px;border-radius:0 0 8px 8px;z-index:9;font-weight:600}.skip:focus{top:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance}
@@ -38,10 +55,10 @@ nav .wrap{display:flex;gap:6px 26px;align-items:center;min-height:56px}
 nav a{color:var(--sub);text-decoration:none;font-weight:600;padding:15px 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--act)}
 nav .btn{min-height:44px;padding:4px 14px;font-size:15px}#size{margin-inline-start:auto}#edit{margin-inline-start:-12px}
-@media(max-width:620px){nav .wrap{flex-wrap:wrap;gap:0 18px;padding-block:4px}nav a{padding:10px 0 7px}#size{margin-inline-start:0}#edit{margin-inline-start:0}nav .btn{min-height:44px;margin-bottom:6px}}
+@media(max-width:620px){nav .wrap{flex-wrap:wrap;gap:0 18px;padding-block:4px}nav a{padding:10px 0 7px}#size{margin-inline-start:0}#edit{margin-inline-start:0}nav .btn{min-height:44px;margin-bottom:6px}nav{position:static}html{scroll-padding-top:0}}
 </style>
 <a class="skip" href="#main" id="skip">דילוג לתוכן</a>
-<nav aria-label="ניווט באתר"><div class="wrap"><a href="#contents" data-v="contents">תוכן עניינים</a><a href="#schedule" data-v="schedule">לוח זמנים</a><a href="#files" data-v="files">קבצים</a><button class="btn" id="size" data-act="size" aria-pressed="false">הגדלת טקסט</button><button class="btn" id="edit" data-act="edit" aria-pressed="false" hidden>עריכה</button></div></nav>
+<nav aria-label="ניווט באתר"><div class="wrap"><a href="#contents" data-v="contents">תוכן עניינים</a><a href="#schedule" data-v="schedule">לוח זמנים</a><a href="#files" data-v="files">קבצים</a><a href="#terms" data-v="terms">מושגים</a><button class="btn" id="size" data-act="a11y" aria-haspopup="dialog">נגישות</button><button class="btn" id="edit" data-act="edit" aria-pressed="false" hidden>עריכה</button></div></nav>
 
 <style>
 .hero{background:var(--band);border-bottom:1px solid var(--line)}
@@ -74,6 +91,14 @@ main{padding-bottom:56px}
 select.st option{background:var(--bg);color:var(--ink)}
 @media(max-width:480px){.toc a{grid-template-columns:3.1rem minmax(0,1fr);padding:14px 12px}.toc .st{grid-column:2;justify-self:start;margin-top:7px;min-height:28px;min-width:0}}
 .pt{font-size:clamp(28px,3.6vw,38px);margin-block:30px 18px}
+.lead{color:var(--sub);margin-bottom:18px;max-width:66ch}:is(h1,h2):focus{outline:none}
+.toc .res{color:var(--ink);margin-top:3px}
+.half{display:inline-block;width:11px;height:11px;border:2px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,#0000 50%);vertical-align:-1px}
+.terms{margin:0 0 34px}.terms>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2px 24px;padding-block:14px;border-bottom:1px solid var(--line)}
+.terms dt{font-weight:600}.terms dt small{display:block;font-size:14px;font-weight:400;color:var(--sub)}.terms dd{margin:0;max-width:62ch}
+.tg{font-size:23px;margin-bottom:4px}@media(max-width:620px){.terms>div{grid-template-columns:minmax(0,1fr)}}
+.ps{padding-block:26px;border-top:1px solid var(--line)}.ps h2{font-size:27px;margin-bottom:8px}.ps h2 i{font-style:normal;color:var(--c);margin-inline-end:.35em}.ps h3{font-size:19px;margin-block:20px 4px}.ps p{max-width:68ch}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:12px}.pics figure{margin:0;break-inside:avoid;max-width:520px}.pics img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:6px}.pics figcaption{font-size:15px;color:var(--sub);margin-top:6px}.pics figcaption b{color:var(--ink)}
 .back{display:inline-block;margin-top:22px;color:var(--act);font-weight:500;text-underline-offset:4px}
 .top{background:var(--t);border:1px solid var(--e);border-radius:14px;padding:clamp(16px,2.6vw,26px);margin-top:12px}.ch h1{font-size:clamp(30px,4.2vw,42px);margin:0 0 14px;display:flex;align-items:center;gap:.4em}.ch h1 i{font-style:normal;font-size:.7em;color:var(--bg);background:var(--c);min-width:1.75em;height:1.75em;border-radius:10px;display:grid;place-items:center;flex:none}
 .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--sub)}
@@ -99,8 +124,10 @@ select.st option{background:var(--bg);color:var(--ink)}
 .file small{display:block;font-size:14px;color:var(--sub)}
 .file .lnk{margin-inline-start:auto;color:var(--sub);flex:none}
 .pic{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
-/* Charts and document pages are drawn on white: shown here in dark, the files themselves do not change. */
-.inv{filter:invert(1) hue-rotate(180deg);background:#fff}.file img.inv,.deck.doc img.inv{border-color:#d3cbc2}
+/* Document pages are drawn on white: shown here in dark, the file itself does not change. */
+.inv{filter:invert(1) hue-rotate(180deg);background:#fff}.file img.inv,.deck.doc img.inv{border-color:#d3cbc2}html.light .inv{filter:none;border-color:var(--line)}
+img.lit,html.light img.drk{display:none!important}html.light img.lit{display:block!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pic img{display:block;width:100%;height:auto;min-height:80px;max-height:270px;object-fit:contain}
 .cap{display:flex;gap:4px 12px;align-items:baseline;font-size:14px;color:var(--sub);margin-top:5px}.cap span{flex:1}
 .acts{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
@@ -109,7 +136,7 @@ input,textarea,select.in{font-size:16px;min-height:44px;width:100%;padding:9px 1
 textarea{min-height:84px;resize:vertical}
 [data-drop].over{outline:3px dashed var(--teal);outline-offset:4px}
 .turn{display:flex;justify-content:space-between;gap:16px;margin-top:36px}.turn a{color:var(--act);font-weight:600;text-underline-offset:4px;padding-block:10px}
-.fg{padding-block:18px;border-bottom:1px solid var(--line)}.fg h2{font-size:19px;font-weight:600;margin-bottom:6px}.fg h2 a{color:var(--c);text-decoration:none}.fg h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.fg{padding-block:18px;border-bottom:1px solid var(--line)}.fg h2{font-size:19px;font-weight:600;margin-bottom:6px}.fg h2 a{display:inline-block;padding-block:4px;color:var(--c);text-decoration:none}.fg h2 a:hover{text-decoration:underline;text-underline-offset:4px}
 footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:14px;color:var(--sub)}footer:has(#foot:empty){display:none}
 .gantt{--bar:#4b5c5e;padding-bottom:clamp(20px,2.6vw,34px)}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4px 24px;align-items:stretch;border-top:1px solid var(--line);color:inherit;text-decoration:none}
@@ -126,40 +153,55 @@ a.gr:hover b{text-decoration:underline;text-underline-offset:4px}
 </style>
 <main class="wrap" id="main" tabindex="-1">
   <p id="note" role="status">טוען את תוכן העניינים...</p>
-  <section id="v-contents" hidden><h2 class="pt">תוכן עניינים</h2><ol class="toc" id="toc"></ol><button class="btn" id="addstage" data-act="stage-new" style="margin-top:24px" hidden>הוספת נושא</button></section>
+  <noscript><p>כדי לראות את האתר צריך להפעיל JavaScript בדפדפן. אפשר גם לפתוח את <a href="files/proposal.pdf">הצעת הפרויקט</a>.</p></noscript>
+  <section id="v-contents" hidden><h2 class="pt" style="margin-bottom:6px">תוכן עניינים</h2><p class="lead" id="prog"></p><ol class="toc" id="toc"></ol><button class="btn" id="addstage" data-act="stage-new" style="margin-top:24px" hidden>הוספת נושא</button><div class="row" id="tools"><a class="btn" href="#all">כל הפרויקט בדף אחד</a><button class="btn" data-act="share" id="share" hidden>שיתוף האתר</button></div></section>
   <section id="v-schedule" hidden><h1 class="pt">לוח זמנים</h1><div class="gantt" id="gantt"></div></section>
   <section id="v-files" hidden><h1 class="pt">קבצים לפי נושא</h1><input id="q" type="search" placeholder="חיפוש קובץ או גרף" aria-label="חיפוש קובץ או גרף"><div id="flist"></div></section>
+  <section id="v-terms" hidden><h1 class="pt">מושגים</h1><p class="lead">המונחים שמופיעים באתר, בקצרה.</p><div id="terms"></div></section>
+  <section id="v-all" hidden><div id="all"></div></section>
   <article id="v-topic" class="ch" hidden><div id="topic"></div><form class="quick" id="quick" hidden><input id="q-new" maxlength="120" aria-label="שם של שלב חדש" placeholder="שלב חדש: שם קצר"><button class="btn">הוספה</button></form><div class="turn" id="turn"></div></article>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <style>
-dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--edge);border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}
-dialog.wide{width:min(1080px,calc(100vw - 24px))}
+dialog{width:min(600px,calc((100vw - 24px)/var(--z)));max-height:calc((100dvh - 32px)/var(--z));overflow:auto;border:1px solid var(--edge);border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog.wide{width:min(1080px,calc((100vw - 24px)/var(--z)))}
 dialog::backdrop{background:#000c}
 dialog h2{font-size:23px;margin-bottom:14px}
 dialog label{display:block;font-size:14px;font-weight:600;margin-top:14px}
 dialog label>*{margin-top:5px;font-weight:400}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--act);border-radius:6px;overflow:hidden}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:600;padding:0;margin-bottom:7px}
+.seg{display:grid;grid-template-columns:repeat(var(--k,2),1fr);border:1.5px solid var(--act);border-radius:6px;overflow:hidden}
 .seg label{margin:0;position:relative}.seg input{position:absolute;inset:0;opacity:0;min-height:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:44px;margin:0;font-weight:600;font-size:15px;color:var(--act)}
+.seg span{display:grid;place-items:center;text-align:center;padding-inline:4px;min-height:44px;margin:0;font-weight:600;font-size:15px;color:var(--act)}
 .seg input:checked+span{background:var(--act);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--teal);outline-offset:-4px}
 .msg{margin-top:12px;font-size:15px;padding:10px 12px;background:var(--panel);border-radius:6px}.msg:empty{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.row .bad{margin-inline-start:auto}
 .vers{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.vers li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}.vers bdi{flex:1;overflow-wrap:anywhere}
-pre{overflow:auto;max-height:62vh;margin:0;padding:16px;background:var(--panel);border-radius:6px;font:14px/1.6 "IBM Plex Mono",Consolas,monospace;tab-size:4;text-align:left}
-dialog img,dialog video{display:block;max-width:100%;max-height:70vh;margin-inline:auto;border-radius:4px}
-.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:var(--panel)}.deck img{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:72vh;object-fit:contain;scroll-snap-align:center;border-radius:0}
-.deck.doc{display:block;max-height:68vh;overflow:auto;padding:10px}.deck.doc img{aspect-ratio:auto;max-height:none;border:1px solid var(--line);margin-bottom:10px}
+pre{overflow:auto;max-height:calc(62vh/var(--z));margin:0;padding:16px;background:var(--panel);border-radius:6px;font:14px/1.6 "IBM Plex Mono",Consolas,monospace;tab-size:4;text-align:left}
+dialog img,dialog video{display:block;max-width:100%;max-height:calc(64vh/var(--z));margin-inline:auto;border-radius:4px}
+.zoom.full{overflow:auto;max-height:calc(70vh/var(--z))}.zoom.full img{max-width:none;max-height:none}
+.why{margin-top:14px;max-width:72ch}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:var(--panel)}.deck img{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:calc(68vh/var(--z));object-fit:contain;scroll-snap-align:center;border-radius:0}
+.deck:fullscreen{background:#000;border-radius:0}.deck:fullscreen img{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.deck.doc{display:block;max-height:calc(68vh/var(--z));overflow:auto;padding:10px}.deck.doc img{aspect-ratio:auto;max-height:none;border:1px solid var(--line);margin-bottom:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .row>span{align-self:center;min-width:6.5em;text-align:center;color:var(--sub)}a.btn{display:inline-grid;place-items:center;text-decoration:none}
 #toast{position:fixed;inset-inline:16px;bottom:18px;margin-inline:auto;width:fit-content;max-width:min(560px,calc(100vw - 32px));background:#1b2127;color:#fff;border:1px solid #6b7783;border-radius:8px;padding:11px 18px;display:flex;gap:16px;align-items:center;z-index:9}
 #toast button{color:#bfe3da;border:0;background:none;font-weight:700;min-height:36px}
+@media print{
+:root:root{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}:root:root .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}:root:root .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}:root:root .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}:root:root .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}:root:root .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}:root:root .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
+:root:root{zoom:1}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,footer,dialog,.skip,.back,.turn,.btn,.lnk,.quick,#toast,#note,#tools{display:none!important}
+:root:root .inv{filter:none}:root:root img.drk{display:none!important}:root:root img.lit{display:block!important}
+body{font-size:11.5pt}.wrap{max-width:none;padding-inline:0}.ps{padding-block:16pt}.ps h2,.ps h3{break-after:avoid}.steps>li,.card>div,.terms>div,.toc li,.rw{break-inside:avoid}
+.pics{grid-template-columns:1fr 1fr}.pics:has(figure:only-child){grid-template-columns:1fr}.pics img{max-height:230pt}
+@page{margin:16mm}}
 </style>
 <dialog id="dlg" aria-labelledby="d-h"></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=9a6ab55f"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -184,8 +226,10 @@ const web=u=>/^https:\/\//i.test(u||'')?u:'';
 const blob=v=>/^(figs|files)\/[\w-]+\.(png|jpg|pdf|m)$/.test(v.path||'')?v.path:/^[\w-]+$/.test(v.asset||'')?'/_blob/'+v.asset:'';
 /* A presentation whose slides ship with the site as pictures: slides/<deck>-01.jpg and on. */
 const deck=v=>/^[a-z0-9]+$/.test(v.deck||'')&&v.n>0&&v.n<200?Array.from({length:v.n},(_,i)=>`slides/${v.deck}-${String(i+1).padStart(2,'0')}.jpg`):null;
-/* Charts turn dark with the page. The spectrogram has its own dark copy, because its colours carry the measurement. */
-const DARK={'figs/cw-spectrogram.png':'figs/cw-spectrogram-dark.png'},pic=(v,x='')=>{const p=v.path||'';return `<img src="${DARK[p]||blob(v)}"${/^figs\/.+\.png$/.test(p)&&!DARK[p]?' class="inv"':''}${x}>`};
+/* Every chart in figs/ has two copies: name.png on white, for paper and the light background, and name-dark.png. */
+const pic=(v,alt,x=' loading="lazy"')=>{const p=v.path||'',a=` alt="${esc(alt)}"${x}`;return /^figs\/.+\.png$/.test(p)?`<img class="drk" src="${p.replace('.png','-dark.png')}"${a}><img class="lit" src="${p}"${a}>`:`<img src="${blob(v)}"${a}>`};
+/* What a chart shows: its note in words, or its name when there is no note yet. */
+const says=f=>f.note?f.name+'. '+f.note:f.name;
 const isPdf=(f,v)=>!deck(v)&&(v.type==='application/pdf'||f.kind==='pdf');
 const isText=v=>/^text\/|json$/.test(v.type||'');
 
@@ -207,15 +251,17 @@ const span=s=>{const a=mi(s.from),b=mi(s.to)??a;return a==null?null:[a,Math.max(
 const when=s=>{const p=span(s);if(s.when)return s.when;if(!p)return '';const [a,b]=p;return a===b?full(a):(Math.floor(a/12)===Math.floor(b/12)?MON[a%12]:full(a))+' עד '+full(b)};
 const months=v=>{const d=new Date(),c=d.getFullYear()*12+d.getMonth(),l=S.stages.flatMap(s=>span(s)||[]).concat(c,mi(v)??c),a=Math.min(...l)-2,o={'':'לא נקבע'};for(let k=a;k<=Math.max(...l)+8;k++)o[key(k)]=full(k);return o};
 /* ---------- pieces ---------- */
-const SIGN={done:'✓',doing:'◐',todo:'○'},chip=s=>`<u aria-hidden="true">${SIGN[stt(s)]}</u>${ST[stt(s)]}`,hue=i=>'c'+i%6;
+const SIGN={done:'✓',doing:'',todo:'○'},chip=s=>`<u aria-hidden="true"${stt(s)==='doing'?' class="half"':''}>${SIGN[stt(s)]}</u>${ST[stt(s)]}`,hue=i=>'c'+i%6;
 const E=()=>W&&edit;
+/* The public copy carries its content in data.js. Only there does the address belong to the site itself. */
+const PUB=!!window.SITE_DATA;
 function fileHTML(f){
   const v=last(f),u=web(v.url)||blob(v),n=f.versions?.length||0,d=deck(v),name=f.name||v.name||'קובץ';
   const inner=`${d?`<img src="${d[0]}"${v.doc?' class="inv"':''} alt="" loading="lazy">`:''}<span><b><bdi>${esc(name)}</bdi></b><small>${[KIND[f.kind]||KIND.other,v.url?'קישור':d?v.n+(v.doc?' עמודים':' שקפים'):v.name!==name?v.name:'',n>1?'גרסה '+n:''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</small></span>`;
   const open=v.url||isPdf(f,v)?(u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="open">${inner}</div>`):`<button class="open" data-act="view" data-id="${esc(f.id)}">${inner}</button>`;
   return `<div class="file">${open}${W?`<button class="lnk" data-act="file" data-id="${esc(f.id)}" aria-label="עדכון: ${esc(name)}">עדכון</button>`:''}</div>`;
 }
-const picHTML=f=>{const u=blob(last(f));return `<div>${u?`<button class="pic" data-act="view" data-id="${esc(f.id)}" aria-label="הגדלה: ${esc(f.name)}">${pic(last(f),` alt="${esc(f.name)}" loading="lazy"`)}</button>`:''}<div class="cap"><span>${esc(f.name)}</span>${E()?`<button class="lnk" data-act="file" data-id="${esc(f.id)}" aria-label="עדכון: ${esc(f.name)}">עדכון</button>`:''}</div></div>`};
+const picHTML=f=>{const u=blob(last(f));return `<div>${u?`<button class="pic" data-act="view" data-id="${esc(f.id)}" aria-label="הגדלה והסבר: ${esc(says(f))}">${pic(last(f),says(f))}</button>`:''}<div class="cap"><span>${esc(f.name)}</span>${E()?`<button class="lnk" data-act="file" data-id="${esc(f.id)}" aria-label="עדכון: ${esc(f.name)}">עדכון</button>`:''}</div></div>`};
 const add=(s,r,k,t)=>`<button class="lnk" data-act="attach" data-stage="${esc(s)}" data-row="${esc(r)}" data-kind="${k}">${t}</button>`;
 const stt=s=>ST[s.status]?s.status:'todo';
 const put=(id,h)=>{const e=$('#'+id);if(e._h!==h){e._h=h;e.innerHTML=h}};
@@ -224,13 +270,14 @@ const put=(id,h)=>{const e=$('#'+id);if(e._h!==h){e._h=h;e.innerHTML=h}};
 function contents(){
   const m=S.meta;if(m.title)$('#h-title').textContent=m.title;$('#h-about').textContent=m.about||'';
   put('h-who',[['מגישים',m.team],['מנחים',m.advisors],['מוסד',m.place]].filter(x=>x[1]).map(x=>`<div><b>${x[0]}:</b> ${esc(x[1])}</div>`).join('')+(E()?'<button class="lnk" data-act="meta">עריכת פרטי הפרויקט</button>':''));
-  put('toc',S.stages.map((s,i)=>`<li class="${hue(i)}" data-drop="${esc(s.id)}|"><a class="${stt(s)}" href="#${esc(s.id)}"><i>${i+1}</i><div><b>${esc(s.title)}</b><span>${esc(s.goal)}</span></div><em class="st ${stt(s)}">${chip(s)}</em></a></li>`).join(''));
-  $('#addstage').hidden=!E();
+  put('toc',S.stages.map((s,i)=>`<li class="${hue(i)}" data-drop="${esc(s.id)}|"><a class="${stt(s)}" href="#${esc(s.id)}"><i>${i+1}</i><div><b>${esc(s.title)}</b><span>${esc(s.goal)}</span>${stt(s)==='done'&&s.finding?`<span class="res">${esc(s.finding)}</span>`:''}</div><em class="st ${stt(s)}">${chip(s)}</em></a></li>`).join(''));
+  const c=k=>S.stages.filter(s=>stt(s)===k).length;$('#prog').textContent=`${c('done')} מתוך ${S.stages.length} נושאים הושלמו, ${c('doing')} בתהליך.`;
+  $('#addstage').hidden=!E();$('#share').hidden=!PUB;
 }
 function schedule(){
   const sp=S.stages.map(span),all=sp.flatMap(x=>x||[]),lo=Math.min(...all),n=all.length?Math.max(...all)-lo+1:0,d=new Date(),now=d.getFullYear()*12+d.getMonth()-lo,mark=n&&now>=0&&now<n?`<i class="now" style="grid-column:${now+1}"></i>`:'';
   $('#gantt').style.setProperty('--n',n||1);
-  put('gantt',(n?`<div class="gr head"><span></span><div class="cells">${Array.from({length:n},(_,i)=>`<span${i===now?' class="now"':''}>${SH[(lo+i)%12]}</span>`).join('')}</div></div>`:'')+S.stages.map((s,i)=>{const p=sp[i];return `<a class="gr ${stt(s)} ${hue(i)}" href="#${esc(s.id)}"><span class="gt"><i>${i+1}</i><b>${esc(s.title)}</b><small>${chip(s)}</small></span>${n?`<span class="cells" title="${esc(when(s))}">${mark}${p?`<i class="bar" style="grid-column:${p[0]-lo+1}/${p[1]-lo+2}"></i>`:''}</span>`:''}</a>`}).join(''));
+  put('gantt',(n?`<div class="gr head"><span></span><div class="cells">${Array.from({length:n},(_,i)=>`<span${i===now?' class="now"':''}>${SH[(lo+i)%12]}</span>`).join('')}</div></div>`:'')+S.stages.map((s,i)=>{const p=sp[i];return `<a class="gr ${stt(s)} ${hue(i)}" href="#${esc(s.id)}"><span class="gt"><i>${i+1}</i><b>${esc(s.title)}</b><small>${chip(s)}<span class="vh">, ${esc(when(s))}</span></small></span>${n?`<span class="cells" title="${esc(when(s))}">${mark}${p?`<i class="bar" style="grid-column:${p[0]-lo+1}/${p[1]-lo+2}"></i>`:''}</span>`:''}</a>`}).join(''));
 }
 function filesView(){
   const q=$('#q').value.trim().toLowerCase();
@@ -245,24 +292,55 @@ function topic(){
   $('#v-topic').dataset.drop=s.id+'|';$('#v-topic').className='ch '+hue(i);
   const line=(k,t,h)=>`<div class="${k}"><dt>${t}</dt><dd>${h}</dd></div>`;
   put('topic',`<a class="back" href="#contents">חזרה לתוכן העניינים</a><div class="top"><h1><i>${i+1}</i>${esc(s.title)}</h1>
-    <div class="meta">${ed?`<select class="st ${stt(s)}" id="t-status" aria-label="מצב הנושא">${opt(ST,stt(s))}</select>`:`<span class="st ${stt(s)}">${chip(s)}</span>`}<span>${esc(when(s))}</span>${ed?`<button class="btn" data-act="stage" data-id="${esc(s.id)}">עריכת הנושא</button>`:''}</div></div>
+    <div class="meta">${ed?`<select class="st ${stt(s)}" id="t-status" aria-label="מצב הנושא">${opt(ST,stt(s))}</select>`:`<span class="st ${stt(s)}">${chip(s)}</span>`}<span>${esc(when(s))}</span>${PUB?'<button class="lnk" data-act="share">שיתוף הנושא</button>':''}${ed?`<button class="btn" data-act="stage" data-id="${esc(s.id)}">עריכת הנושא</button>`:''}</div></div>
     <dl class="card">${line('','המטרה',`<span class="txt">${esc(s.goal)}</span>`)}${line('find','התוצאה',s.finding?`<span class="txt">${esc(s.finding)}</span>`:'<span class="none">עוד אין תוצאה</span>')}${line('','הקבצים',own.map(f=>f.kind==='image'?picHTML(f):fileHTML(f)).join('')+(own.length?'':'<span class="none">עוד לא צורף קובץ. </span>')+(W?`<div>${add(s.id,'','','צירוף קובץ')}</div>`:''))}${miss.length?line('','מה חסר באתר',`<ul>${miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}${s.who?line('','ביצעו',esc(s.who)):''}</dl>
-    <h2>שלב אחר שלב</h2>${rows.length?`<ol class="steps">${rows.map((r,k)=>{
+    <h2>שלב אחר שלב</h2>${fs.some(f=>f.kind==='image')?'<p class="lead" style="margin:0">לחיצה על גרף מגדילה אותו ומסבירה מה רואים בו.</p>':''}${rows.length?`<ol class="steps">${rows.map((r,k)=>{
       const f=fs.filter(x=>x.row===r.id),img=f.filter(x=>x.kind==='image'),doc=f.filter(x=>x.kind!=='image');
       return `<li class="${img.length?'has':''}" data-drop="${esc(s.id)}|${esc(r.id)}"><i>${k+1}</i><div><h3>${esc(r.part)}</h3><p class="txt${r.result?'':' none'}">${esc(r.result||'עוד אין תוצאה')}</p>${doc.map(fileHTML).join('')}${ed?`<div class="acts"><button class="lnk" data-act="row" data-id="${esc(r.id)}">עריכה</button>${add(s.id,r.id,'image','צירוף גרף')}${add(s.id,r.id,'matlab','צירוף קוד או קובץ')}</div>`:''}</div>${img.length?`<div class="pcol">${img.map(picHTML).join('')}</div>`:''}</li>`}).join('')}</ol>`:'<p class="none">עוד אין שלבים בנושא הזה.</p>'}`);
   $('#quick').hidden=!ed;
   const p=S.stages[i-1],n=S.stages[i+1];
   put('turn',`${p?`<a href="#${esc(p.id)}">הקודם: ${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#${esc(n.id)}">הבא: ${esc(n.title)}</a>`:''}`);
 }
+const TERMS=[['המכ"ם',[
+  ['גלים מילימטריים','mmWave','גלי רדיו שאורך הגל שלהם הוא מילימטרים ספורים. בפרויקט עובדים בתדר 94GHz, ושם אורך הגל הוא כ-3.2 מילימטר.'],
+  ['CW','Continuous Wave','שידור רציף בתדר קבוע. מודד מהירות, אבל לא מרחק.'],
+  ['FMCW','Frequency Modulated Continuous Wave','שידור רציף שהתדר שלו עולה בקצב קבוע. מודד מרחק, גם למטרות שלא זזות.'],
+  ['שטח חתך מכ"מי','RCS, Radar Cross Section','מידה לכמות האות שהמטרה מחזירה אל המכ"ם. ככל שהוא גדול יותר, אפשר לגלות את המטרה ממרחק גדול יותר.'],
+  ['מערך 3X3','','שלושה משדרים ושלושה מקלטים. כל מקלט קולט את ההדים של כל המשדרים, ולכן מתקבלים תשעה ערוצים.'],
+  ['מונו-סטטי ובי-סטטי','Monostatic, Bistatic','בערוץ מונו-סטטי המשדר והמקלט נמצאים באותו מקום. בערוץ בי-סטטי הם נמצאים במקומות שונים.']]],
+ ['המדידה',[
+  ['תדר דופלר','Doppler frequency','ההפרש בין התדר ששודר לתדר שחזר ממטרה נעה. ב-94GHz כל מטר לשנייה מוסיף כ-627Hz.'],
+  ['מהירות רדיאלית','Radial velocity','החלק של המהירות שמכוון ישר אל המכ"ם או ממנו. זו המהירות שהמכ"ם מודד.'],
+  ['תדר פעימה','Beat frequency','ב-FMCW, ההפרש בין התדר שמשודר ברגע זה לתדר של ההד שחוזר. בניסוי שלנו כל מטר של מרחק מוסיף 889.5Hz.'],
+  ['ערוצים I ו-Q','In-phase, Quadrature','שני ערוצי המקלט, בהפרש פאזה של 90 מעלות. ביחד הם מראים אם המטרה מתקרבת או מתרחקת.'],
+  ['מחזיר פינה','Corner reflector','מטרת בדיקה שמחזירה את הגל ישר לכיוון שממנו הגיע.'],
+  ['רזולוציית מרחק','Range resolution','המרחק הקטן ביותר בין שתי מטרות, שבו המכ"ם עדיין רואה אותן כשתי מטרות נפרדות.']]],
+ ['עיבוד האות',[
+  ['FFT','Fast Fourier Transform','חישוב שמפרק אות לתדרים שמרכיבים אותו.'],
+  ['חלון Hann','Hann window','מחליש את האות בהדרגה בקצוות המקטע לפני ה-FFT, כדי ששיא חזק לא יסתיר תדרים סמוכים.'],
+  ['ספקטרוגרמה','STFT, Short-Time Fourier Transform','חישוב FFT על קטעים קצרים, בזה אחר זה. מראה איך התדר, ולכן גם המהירות, משתנים עם הזמן.'],
+  ['ריבועים פחותים','Least squares','שיטה שמוצאת את הפתרון שמתאים בצורה הטובה ביותר לכל המדידות יחד.']]]];
+const termsHTML=h=>TERMS.map(([g,l])=>`<${h} class="tg">${g}</${h}><dl class="terms">${l.map(([t,e,d])=>`<div><dt>${esc(t)}${e?`<small lang="en"><bdi>${e}</bdi></small>`:''}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`).join('');
+/* The whole project on one page, in the order of the contents: for reading straight through, and for paper. */
+function all(){
+  const m=S.meta,fig=f=>`<figure>${pic(last(f),f.name,'')}<figcaption><b>${esc(f.name)}</b>${f.note?'. '+esc(f.note):''}</figcaption></figure>`;
+  put('all',`<h1 class="pt" style="margin-bottom:8px">${esc(m.title)}</h1><p>${esc(m.about)}</p><p class="lead" style="margin:10px 0 0">${[['מגישים',m.team],['מנחים',m.advisors],['מוסד',m.place]].filter(x=>x[1]).map(x=>`${x[0]}: ${esc(x[1])}`).join('<br>')}</p><div class="row" style="margin-bottom:26px">${self===top?'<button class="btn main" data-act="print">הדפסה או שמירה כ-PDF</button>':''}<a class="btn" href="#contents">חזרה לתוכן העניינים</a></div>`+
+  S.stages.map((s,i)=>{const rows=S.rows.filter(r=>r.stage===s.id),fs=S.files.filter(f=>f.stage===s.id),img=fs.filter(f=>f.kind==='image'),full=rows.filter(r=>r.result||img.some(f=>f.row===r.id)),plan=rows.filter(r=>!full.includes(r)),loose=img.filter(f=>!rows.some(r=>r.id===f.row));
+    return `<section class="ps ${hue(i)}"><h2><i>${i+1}</i>${esc(s.title)}</h2><p class="lead" style="margin-bottom:8px">${ST[stt(s)]}${when(s)?', '+esc(when(s)):''}${s.who?'. ביצעו: '+esc(s.who):''}</p><p><b>המטרה:</b> ${esc(s.goal)}</p>${s.finding?`<p><b>התוצאה:</b> ${esc(s.finding)}</p>`:''}${loose.length?`<div class="pics">${loose.map(fig).join('')}</div>`:''}${full.map(r=>{const g=img.filter(f=>f.row===r.id);return `<div class="rw"><h3>${esc(r.part)}</h3>${r.result?`<p class="txt">${esc(r.result)}</p>`:''}${g.length?`<div class="pics">${g.map(fig).join('')}</div>`:''}</div>`}).join('')}${plan.length?`<p style="margin-top:10px"><b>עוד לפנינו:</b> ${plan.map(r=>esc(r.part)).join(', ')}.</p>`:''}</section>`}).join('')+
+  `<section class="ps"><h2>מושגים</h2>${termsHTML('h3')}</section>`);
+}
+const VIEWS=['contents','schedule','files','terms','all'];
 function show(){
-  const h=location.hash.slice(1),v=h==='schedule'||h==='files'||stage(h)?h:'contents',t=!!stage(v),moved=v!==view;view=v;
+  const h=location.hash.slice(1),v=VIEWS.includes(h)||stage(h)?h:'contents',t=!!stage(v),moved=v!==view;view=v;
   if(first)return;
   $('#hero').hidden=v!=='contents';
-  for(const k of ['contents','schedule','files'])$('#v-'+k).hidden=v!==k;$('#v-topic').hidden=!t;
-  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v||t&&a.dataset.v==='contents'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  for(const k of VIEWS)$('#v-'+k).hidden=v!==k;$('#v-topic').hidden=!t;
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v||(t||v==='all')&&a.dataset.v==='contents'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#edit').hidden=!W;$('#edit').textContent=edit?'סיום עריכה':'עריכה';$('#edit').setAttribute('aria-pressed',edit);
-  if(v==='contents')contents();else if(v==='schedule')schedule();else if(v==='files')filesView();else topic();
-  if(moved){scrollTo(0,0);if(t)$('#q-new').value=''}
+  if(v==='contents')contents();else if(v==='schedule')schedule();else if(v==='files')filesView();else if(v==='terms')put('terms',termsHTML('h2'));else if(v==='all')all();else topic();
+  const name=t?stage(v).title:{schedule:'לוח זמנים',files:'קבצים',terms:'מושגים',all:'כל הפרויקט בדף אחד'}[v],site=S.meta.title||'פרויקט גמר';document.title=name?name+' | '+site:site;
+  if(moved){scrollTo(0,0);if(t)$('#q-new').value='';if(show.seen){const g=v==='contents'?$('#h-title'):$('#v-'+(t?'topic':v)+' h1');if(g){g.tabIndex=-1;g.focus({preventScroll:true})}}}
+  show.seen=true;
 }
 function sync(){
   S.stages.sort(byOrder);S.rows.sort(byOrder);S.files.sort((a,b)=>(a.created||0)-(b.created||0));
@@ -272,7 +350,7 @@ function sync(){
   if(boot){const h=start.saved;if(h?.edit&&W){edit=true;show()}if(h?.q)$('#q-new').value=h.q;if(h?.d&&W)form(h.d.kind,h.d.ctx,h.d.vals)}
   foot();
 }
-const footer=()=>W&&edit?'אפשר גם לגרור קובץ ישר על נושא או על שלב.'+usage:'';
+const footer=()=>W&&edit?'אפשר גם לגרור קובץ ישר על נושא או על שלב.'+usage:window.SITE_DATE?'עודכן ב-'+window.SITE_DATE:'';
 const foot=()=>{$('#foot').textContent=footer()};
 
 /* ---------- dialogs ---------- */
@@ -280,7 +358,9 @@ const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' s
 const head=t=>`<h2 id="d-h">${t}</h2>`;
 const btns=(ok,del,x='')=>`<p class="msg" id="d-msg" role="alert"></p><div class="row"><button class="btn main" id="d-ok">${ok}</button><button type="button" class="btn" data-act="close">סגירה</button>${x}${del?`<button type="button" class="btn bad" data-act="del">${del}</button>`:''}</div>`;
 const say=t=>{const m=$('#d-msg');if(m)m.textContent=t||''};
+const PREFS=[['size','גודל הטקסט',{0:'רגיל',1:'גדול',2:'גדול מאוד'}],['bg','רקע',{dark:'שחור',light:'בהיר'}],['gap','מרווח בין השורות',{0:'רגיל',1:'מרווח'}]];
 const FORM={
+  a11y:()=>head('נגישות')+PREFS.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="seg" style="--k:${Object.keys(o).length}">${Object.entries(o).map(([v,n])=>`<label><input type="radio" name="p-${k}" data-pref="${k}" value="${v}"${String(pref[k])===v?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>`).join('')+'<p class="none" style="font-size:15px">הבחירה נשמרת במכשיר הזה. אפשר לעבור בין הכפתורים עם Tab, ובין השקפים עם החצים.</p><div class="row"><button type="button" class="btn main" data-act="close">סגירה</button><button type="button" class="btn" data-act="reset">חזרה לרגיל</button></div>',
   meta:()=>{const m=S.meta;return head('פרטי הפרויקט')+`<label>שם הפרויקט<input id="m-title" required value="${esc(m.title)}"></label><label>השם הרשמי או משפט הסבר<textarea id="m-about">${esc(m.about)}</textarea></label><label>מגישים<input id="m-team" value="${esc(m.team)}"></label><label>מנחים<input id="m-advisors" value="${esc(m.advisors)}"></label><label>מוסד<input id="m-place" value="${esc(m.place)}"></label>`+btns('שמירה')},
   stage:c=>{const s=stage(c.id)||{};return head(c.id?'עריכת הנושא':'נושא חדש')+`<label>שם קצר<input id="s-title" required maxlength="60" value="${esc(s.title)}"></label><label>המטרה, במשפט אחד<textarea id="s-goal">${esc(s.goal)}</textarea></label><label>התוצאה, במשפט אחד<textarea id="s-finding">${esc(s.finding)}</textarea></label><label>מה חסר באתר, כל דבר בשורה נפרדת<textarea id="s-missing">${esc(s.missing)}</textarea></label><label>מי ביצע<input id="s-who" value="${esc(s.who)}"></label><div class="two"><label>מתחיל<select class="in" id="s-from">${opt(months(s.from),s.from||'')}</select></label><label>מסתיים<select class="in" id="s-to">${opt(months(s.to),s.to||'')}</select></label></div><label>תאריך מדויק, אם יש<input id="s-when" value="${esc(s.when)}" placeholder="לדוגמה: 07.12.2026"></label><label>מצב<select class="in" id="s-status">${opt(ST,s.status||'todo')}</select></label>`+btns('שמירה',c.id&&'מחיקת הנושא',c.id?'<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>':'')},
   row:c=>{const r=row(c.id)||{};return head('עריכת שלב')+`<label>שם קצר<input id="r-part" required maxlength="120" value="${esc(r.part)}"></label><label>התוצאה<textarea id="r-result">${esc(r.result)}</textarea></label>`+btns('שמירה','מחיקת השלב','<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>')},
@@ -288,8 +368,8 @@ const FORM={
     <label id="a-lf">קובץ<input type="file" id="a-file"></label><label id="a-ll">קישור מ-Google Drive או OneDrive<input type="url" id="a-url" dir="ltr" placeholder="https://"></label>
     ${f?'':`<label>שם שיופיע באתר<input id="a-name" maxlength="160"></label><label>סוג<select class="in" id="a-kind">${opt(KIND,c.kind||'word')}</select></label><label>הערה<input id="a-note" maxlength="300"></label>`}`+btns(f?'שמירת הגרסה':'צירוף')},
   file:c=>{const f=file(c.id);if(!f)return '';return head('<bdi>'+esc(f.name)+'</bdi>')+(W?`<label>שם שיופיע באתר<input id="f-name" required maxlength="160" value="${esc(f.name)}"></label><label>סוג<select class="in" id="f-kind">${opt(KIND,f.kind)}</select></label><label>הערה<input id="f-note" maxlength="300" value="${esc(f.note)}"></label>`:f.note?`<p class="txt">${esc(f.note)}</p>`:'')+`<h3 style="margin-top:20px">גרסאות</h3><ul class="vers">${(f.versions||[]).map((v,i)=>`<li><bdi>${esc(v.name||v.url)}</bdi><span>${esc([i?'':'עדכנית',day(v.at),size(v.size)].filter(Boolean).join(' · '))}</span>${web(v.url)||isPdf(f,v)&&blob(v)?`<a class="lnk" href="${esc(web(v.url)||blob(v))}" target="_blank" rel="noopener">פתיחה</a>`:`<button type="button" class="lnk" data-act="view" data-id="${esc(f.id)}" data-v="${i}">פתיחה</button>`}${blob(v)&&downloads?`<button type="button" class="lnk" data-act="save" data-id="${esc(f.id)}" data-v="${i}">שמירה למחשב</button>`:''}</li>`).join('')}</ul>`+(W?btns('שמירה','מחיקת הקובץ','<button type="button" class="btn" data-act="version">גרסה חדשה</button>'):'<div class="row"><button type="button" class="btn" data-act="close">סגירה</button></div>')},
-  view:c=>{const f=file(c.id),v=f?.versions?.[c.v||0];if(!v)return '';const u=blob(v),t=v.type||'';const d=deck(v);if(d)return head('<bdi>'+esc(f.name)+'</bdi>')+`<div class="deck${v.doc?' doc':''}" tabindex="0" aria-label="${v.doc?'עמודי המסמך':'שקפי המצגת'}">${d.map((p,i)=>`<img src="${p}"${v.doc?' class="inv"':''} alt="${v.doc?'עמוד':'שקף'} ${i+1} מתוך ${d.length}"${i>1?' loading="lazy"':''}>`).join('')}</div><p class="msg" id="d-msg" role="alert"></p><div class="row">${v.doc?'':`<button type="button" class="btn" data-act="prev">הקודם</button><span id="d-n">1 מתוך ${d.length}</span><button type="button" class="btn main" data-act="next">הבא</button>`}${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">פתיחה כ-PDF</a>`:''}${v.source?`<a class="btn" href="${esc(v.source)}" download>הורדת PowerPoint</a>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`;
-    return head('<bdi>'+esc(f.name)+'</bdi>')+(/^image/.test(t)||/^figs/.test(v.path||'')?pic(v,` alt="${esc(f.name)}"`):/^video/.test(t)?`<video src="${u}" controls></video>`:isText(v)?'<pre dir="ltr" id="code">טוען...</pre>':'<p>אי אפשר להציג את הקובץ כאן.</p>')+`<p class="msg" id="d-msg" role="alert"></p><div class="row">${isText(v)?'<button type="button" class="btn main" data-act="copy">העתקת הקוד</button>':''}${downloads?`<button type="button" class="btn" data-act="save" data-id="${esc(f.id)}" data-v="${c.v||0}">שמירה למחשב</button>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`}
+  view:c=>{const f=file(c.id),v=f?.versions?.[c.v||0];if(!v)return '';const u=blob(v),t=v.type||'',im=/^image/.test(t)||/^figs/.test(v.path||'');const d=deck(v);if(d)return head('<bdi>'+esc(f.name)+'</bdi>')+`<div class="deck${v.doc?' doc':''}" tabindex="0" aria-label="${v.doc?'עמודי המסמך':'שקפי המצגת'}">${d.map((p,i)=>`<img src="${p}"${v.doc?' class="inv"':''} alt="${v.doc?'עמוד':'שקף'} ${i+1} מתוך ${d.length}${v.titles?.[i]?': '+esc(v.titles[i]):''}"${i>1?' loading="lazy"':''}>`).join('')}</div><p class="msg" id="d-msg" role="alert"></p><div class="row">${v.doc?'':`<button type="button" class="btn" data-act="prev">הקודם</button><span id="d-n" aria-live="polite">1 מתוך ${d.length}</span><button type="button" class="btn main" data-act="next">הבא</button>${document.fullscreenEnabled?'<button type="button" class="btn" data-act="wide">מסך מלא</button>':''}`}${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">פתיחה כ-PDF</a>`:''}${v.source?`<a class="btn" href="${esc(v.source)}" download>הורדת PowerPoint</a>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`;
+    return head('<bdi>'+esc(f.name)+'</bdi>')+(im?`<div class="zoom" id="zoom" dir="ltr" role="group" aria-label="הגרף או התמונה">${pic(v,says(f),'')}</div>${f.note?`<p class="why"><b>מה רואים:</b> ${esc(f.note)}</p>`:''}`:/^video/.test(t)?`<video src="${u}" controls></video>`:isText(v)?'<pre dir="ltr" id="code">טוען...</pre>':'<p>אי אפשר להציג את הקובץ כאן.</p>')+`<p class="msg" id="d-msg" role="alert"></p><div class="row">${isText(v)?'<button type="button" class="btn main" data-act="copy">העתקת הקוד</button>':''}${im?'<button type="button" class="btn main" data-act="zoom" aria-pressed="false">הגדלה נוספת</button>':''}${downloads?`<button type="button" class="btn" data-act="save" data-id="${esc(f.id)}" data-v="${c.v||0}">שמירה למחשב</button>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`}
 };
 function form(kind,ctx={},vals){
   const h=FORM[kind](ctx);if(!h)return;D={kind,ctx};dlg.className=kind==='view'?'wide':'';dlg.innerHTML=`<form method="dialog" novalidate>${h}</form>`;
@@ -342,7 +422,7 @@ dlg.addEventListener('submit',async e=>{
   const b=$('#d-ok');b.disabled=true;try{await SUBMIT[k](D.ctx);dlg.close();toast('נשמר')}catch(x){say(why(x));b.disabled=false}
 });
 dlg.addEventListener('close',()=>{D=null;dlg.innerHTML=''});
-dlg.addEventListener('change',e=>{if(e.target.name==='src'){src();say('')}if(e.target.id==='a-file'&&e.target.files[0])picked(e.target.files[0])});
+dlg.addEventListener('change',e=>{if(e.target.dataset.pref)return prefs({[e.target.dataset.pref]:e.target.value});if(e.target.name==='src'){src();say('')}if(e.target.id==='a-file'&&e.target.files[0])picked(e.target.files[0])});
 
 /* Deleting: the records go at once, stored files only when the undo has passed. */
 async function purge(){const t=trash;trash=null;if(!t||!assets)return;for(const a of t.assets)try{await assets.delete(a)}catch{}if(t.assets.length)meter()}
@@ -366,15 +446,25 @@ async function save(id,i){
   try{const r=await fetch(blob(v));if(!r.ok)throw 0;const n=v.name||'file';await downloads.save({filename:SAVE.test(n)?n:n+'.txt',data:await r.blob()})}catch(x){dlg.open?say(why(x)):toast(why(x))}
 }
 
-/* ---------- text size ---------- */
-function big(on){document.documentElement.classList.toggle('big',on);$('#size').setAttribute('aria-pressed',on);$('#size').textContent=on?'טקסט רגיל':'הגדלת טקסט';try{localStorage.setItem('big',on?1:0)}catch{}}
-try{if(localStorage.getItem('big')==='1')big(true)}catch{}
+/* ---------- reading settings ---------- */
+const BASE={size:'0',bg:'dark',gap:'0'};let pref={...BASE};
+try{pref={...BASE,...JSON.parse(localStorage.getItem('prefs')||'{}')}}catch{}
+function prefs(o){pref={...pref,...o};const c=document.documentElement.classList;c.toggle('s1',pref.size==='1');c.toggle('s2',pref.size==='2');c.toggle('light',pref.bg==='light');c.toggle('gap',pref.gap==='1');try{localStorage.setItem('prefs',JSON.stringify(pref))}catch{}}
+prefs({});
+async function share(){
+  const url=location.origin+location.pathname+(stage(view)?'#'+view:''),d={title:document.title,url};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share(d).catch(()=>{});
+  try{await navigator.clipboard.writeText(url);toast('הקישור הועתק. אפשר להדביק אותו בוואטסאפ או במייל.')}catch{toast('הקישור: '+url)}
+}
+function wide(){const k=$('.deck',dlg),i=at();k.requestFullscreen?.().then(()=>{k.focus();setTimeout(()=>{turn(i-at())},120)}).catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('.deck',dlg)){const n=parseInt($('#d-n')?.textContent)-1;setTimeout(()=>turn(n-at()),120)}});
+function zoom(b){const z=$('#zoom'),on=z.classList.toggle('full');z.tabIndex=on?0:-1;b.setAttribute('aria-pressed',on);b.textContent=on?'התאמה למסך':'הגדלה נוספת'}
 $('#skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
-  ({edit:()=>{edit=!edit;show();foot()},size:()=>big(!document.documentElement.classList.contains('big')),prev:()=>turn(-1),next:()=>turn(1),meta:()=>form('meta'),'stage-new':()=>form('stage'),stage:()=>form('stage',{id:d.id}),row:()=>form('row',{id:d.id,focus:d.focus}),
+  ({edit:()=>{edit=!edit;show();foot()},a11y:()=>form('a11y'),reset:()=>{prefs(BASE);form('a11y')},share,wide,zoom:()=>zoom(b),print:()=>print(),prev:()=>turn(-1),next:()=>turn(1),meta:()=>form('meta'),'stage-new':()=>form('stage'),stage:()=>form('stage',{id:d.id}),row:()=>form('row',{id:d.id,focus:d.focus}),
     attach:()=>form('attach',{stage:d.stage,row:d.row,kind:d.kind}),file:()=>form('file',{id:d.id}),view:()=>form('view',{id:d.id,v:+d.v||0}),
     version:()=>form('attach',{file:D.ctx.id}),close:()=>dlg.close(),del:remove,up:()=>move(-1),down:()=>move(1),save:()=>save(d.id,+d.v||0),
     copy:async()=>{try{await navigator.clipboard.writeText($('#code').textContent);b.textContent='הועתק'}catch{say('ההעתקה נחסמה. אפשר לסמן את הקוד ולהעתיק.')}}
@@ -413,7 +503,7 @@ async function start(saved){
   use('assets').then(a=>{assets=a;if(a)meter()});use('downloads').then(d=>{downloads=d});
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({edit,q:$('#q-new').value,d:D&&D.kind!=='view'?{...D,vals:Object.fromEntries([...dlg.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,e.type==='radio'?e.checked:e.value]))}:null}));
+hot?.snapshot?.(()=>({edit,q:$('#q-new').value,d:D&&D.kind!=='view'&&D.kind!=='a11y'?{...D,vals:Object.fromEntries([...dlg.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,e.type==='radio'?e.checked:e.value]))}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
