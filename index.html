@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ar0L5ZBH2bgwcBWpmsxtZR51zhsjD8B/l70lDKAlw/4=' 'sha256-lnLjLiEVObIGktDRHP4ik6KsPEYqqtSYEuw9LoWh2JY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ar0L5ZBH2bgwcBWpmsxtZR51zhsjD8B/l70lDKAlw/4=' 'sha256-S7bYkVya00wJAFtFIjUilelzN62mdse7GiSkOVJzgok='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-src https://view.officeapps.live.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
@@ -186,7 +186,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:600;padding:0;mar
 pre{overflow:auto;max-height:calc(62vh/var(--z));margin:0;padding:16px;background:var(--panel);border-radius:6px;font:14px/1.6 "IBM Plex Mono",Consolas,monospace;tab-size:4;text-align:left}
 dialog img,dialog video{display:block;max-width:100%;max-height:calc(64vh/var(--z));margin-inline:auto;border-radius:4px}
 .zoom.full{overflow:auto;max-height:calc(70vh/var(--z))}.zoom.full img{max-width:none;max-height:none}
-.why{margin-top:14px;max-width:72ch}
+.why{margin-top:14px;max-width:72ch}.ms{display:block;width:100%;height:calc(66vh/var(--z));border:0;border-radius:6px;background:#fff}
 .deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:var(--panel)}.deck img{flex:0 0 100%;width:100%;aspect-ratio:16/9;max-height:calc(68vh/var(--z));object-fit:contain;scroll-snap-align:center;border-radius:0}
 .deck:fullscreen{background:#000;border-radius:0}.deck:fullscreen img{width:100%;height:100%;max-height:none;aspect-ratio:auto}
 .deck.doc{display:block;max-height:calc(68vh/var(--z));overflow:auto;padding:10px}.deck.doc img{aspect-ratio:auto;max-height:none;border:1px solid var(--line);margin-bottom:10px}
@@ -206,8 +206,8 @@ body{font-size:11.5pt}.wrap{max-width:none;padding-inline:0}.ps{padding-block:16
 <dialog id="dlg" aria-labelledby="d-h"></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script src="data.js?v=43f79703"></script>
-<script src="store.js?v=6a11339a"></script>
+<script src="data.js?v=1839deb3"></script>
+<script src="store.js?v=84773bed"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -232,14 +232,18 @@ const byOrder=(a,b)=>(a.order||0)-(b.order||0)||(a.id<b.id?-1:1);
 const last=f=>(Array.isArray(f.versions)&&f.versions[0])||{};
 const web=u=>/^https:\/\//i.test(u||'')?u:'';
 const blob=v=>/^(figs|files)\/[\w-]+\.(png|jpg|pdf|m)$/.test(v.path||'')?v.path:PUB&&up(v)?SITE.raw+v.path:/^[\w-]+$/.test(v.asset||'')?'/_blob/'+v.asset:'';
+const office=(u,k='view')=>`https://view.officeapps.live.com/op/${k}.aspx?src=${encodeURIComponent(u)}`;
 /* A file that someone uploaded to the public site. */
 const up=v=>/^uploads\/[\w.-]+$/.test(v.path||'');
 /* A presentation whose slides ship with the site as pictures: slides/<deck>-01.jpg and on. */
-const deck=v=>/^[a-z0-9]+$/.test(v.deck||'')&&v.n>0&&v.n<200?Array.from({length:v.n},(_,i)=>`slides/${v.deck}-${String(i+1).padStart(2,'0')}.jpg`):null;
+const pages=v=>PUB&&up(v)?SITE.pages[v.path]:null,isDoc=v=>!!(v.doc||pages(v)?.doc);
+const deck=v=>pages(v)?.n?Array.from({length:pages(v).n},(_,i)=>`${SITE.raw}pages/${v.path.slice(8)}/${String(i+1).padStart(2,'0')}.jpg`):/^[a-z0-9]+$/.test(v.deck||'')&&v.n>0&&v.n<200?Array.from({length:v.n},(_,i)=>`slides/${v.deck}-${String(i+1).padStart(2,'0')}.jpg`):null;
 /* Every chart in figs/ has two copies: name.png on white, for paper and the light background, and name-dark.png. */
 const pic=(v,alt,x=' loading="lazy"')=>{const p=v.path||'',a=` alt="${esc(alt)}"${x}`;return /^figs\/.+\.png$/.test(p)?`<img class="drk" src="${p.replace('.png','-dark.png')}"${a}><img class="lit" src="${p}"${a}>`:`<img src="${blob(v)}"${a}>`};
 /* What a chart shows: its note in words, or its name when there is no note yet. */
 const says=f=>f.note?f.name+'. '+f.note:f.name;
+/* True for the first minutes after an upload, until its page pictures arrive. */
+const soon=v=>PUB&&up(v)&&!pages(v)&&/\.(docx?|pptx?|pdf)$/i.test(v.path)&&Date.now()-v.at<9e5;
 const isPdf=(f,v)=>!deck(v)&&(v.type==='application/pdf'||f.kind==='pdf');
 const isText=v=>/^text\/|json$/.test(v.type||'');
 
@@ -265,9 +269,10 @@ const SIGN={done:'✓',doing:'',todo:'○'},chip=s=>`<u aria-hidden="true"${stt(
 const E=()=>W&&edit;
 /* The public copy carries its content in data.js. Only there does the address belong to the site itself. */
 const PUB=!!window.SITE_DATA;
+const count=(v,d)=>{const n=pages(v)?.total||d.length;return n===1?(isDoc(v)?'עמוד אחד':'שקף אחד'):n+(isDoc(v)?' עמודים':' שקפים')};
 function fileHTML(f){
   const v=last(f),u=web(v.url)||blob(v),n=f.versions?.length||0,d=deck(v),name=f.name||v.name||'קובץ';
-  const inner=`${d?`<img src="${d[0]}"${v.doc?' class="inv"':''} alt="" loading="lazy">`:''}<span><b><bdi>${esc(name)}</bdi></b><small>${[KIND[f.kind]||KIND.other,v.url?'קישור':d?v.n+(v.doc?' עמודים':' שקפים'):v.name!==name?v.name:'',n>1?'גרסה '+n:''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</small></span>`;
+  const inner=`${d?`<img src="${d[0]}"${isDoc(v)?' class="inv"':''} alt="" loading="lazy">`:''}<span><b><bdi>${esc(name)}</bdi></b><small>${[KIND[f.kind]||KIND.other,v.url?'קישור':d?count(v,d):v.name!==name?v.name:'',soon(v)?'תמונה מוקטנת בהכנה, עוד כשתי דקות':'',n>1?'גרסה '+n:''].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</small></span>`;
   const open=PUB&&up(v)&&isPdf(f,v)?`<button class="open" data-act="open" data-id="${esc(f.id)}">${inner}</button>`:v.url||isPdf(f,v)?(u?`<a class="open" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="open">${inner}</div>`):`<button class="open" data-act="view" data-id="${esc(f.id)}">${inner}</button>`;
   return `<div class="file">${open}${W?`<button class="lnk" data-act="file" data-id="${esc(f.id)}" aria-label="עדכון: ${esc(name)}">עדכון</button>`:''}</div>`;
 }
@@ -303,7 +308,7 @@ function topic(){
   $('#v-topic').dataset.drop=s.id+'|';$('#v-topic').className='ch '+hue(i);
   const line=(k,t,h)=>`<div class="${k}"><dt>${t}</dt><dd>${h}</dd></div>`;
   put('topic',`<a class="back" href="#contents">חזרה לתוכן העניינים</a><div class="top"><h1><i>${i+1}</i>${esc(s.title)}</h1>
-    <div class="meta">${ed?`<select class="st ${stt(s)}" id="t-status" aria-label="מצב הנושא">${opt(ST,stt(s))}</select>`:`<span class="st ${stt(s)}">${chip(s)}</span>`}<span>${esc(when(s))}</span>${PUB?'<button class="lnk" data-act="share">שיתוף הנושא</button>':''}${ed?`<button class="btn" data-act="stage" data-id="${esc(s.id)}">עריכת הנושא</button>`:''}</div></div>
+    <div class="meta">${W?`<select class="st ${stt(s)}" id="t-status" aria-label="מצב הנושא" title="לחיצה משנה את מצב הנושא">${opt(ST,stt(s))}</select>`:`<span class="st ${stt(s)}">${chip(s)}</span>`}<span>${esc(when(s))}</span>${PUB?'<button class="lnk" data-act="share">שיתוף הנושא</button>':''}${ed?`<button class="btn" data-act="stage" data-id="${esc(s.id)}">עריכת הנושא</button>`:''}</div></div>
     <dl class="card">${line('','המטרה',`<span class="txt">${esc(s.goal)}</span>`)}${line('find','התוצאה',s.finding?`<span class="txt">${esc(s.finding)}</span>`:'<span class="none">עוד אין תוצאה</span>')}${line('','הקבצים',own.map(f=>f.kind==='image'?picHTML(f):fileHTML(f)).join('')+(own.length?'':'<span class="none">עוד לא צורף קובץ. </span>')+(W?`<div style="margin-top:8px">${add(s.id,'','','צירוף קובץ').replace('"lnk"','"btn"')}</div>`:''))}${miss.length?line('','מה חסר באתר',`<ul>${miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}${s.who?line('','ביצעו',esc(s.who)):''}</dl>
     <h2>שלב אחר שלב</h2>${fs.some(f=>f.kind==='image')?'<p class="lead" style="margin:0">לחיצה על גרף מגדילה אותו ומסבירה מה רואים בו.</p>':''}${rows.length?`<ol class="steps">${rows.map((r,k)=>{
       const f=fs.filter(x=>x.row===r.id),img=f.filter(x=>x.kind==='image'),doc=f.filter(x=>x.kind!=='image');
@@ -393,10 +398,10 @@ const FORM={
   row:c=>{const r=row(c.id)||{};return head('עריכת שלב')+`<label>שם קצר<input id="r-part" required maxlength="120" value="${esc(r.part)}"></label><label>התוצאה<textarea id="r-result">${esc(r.result)}</textarea></label>`+btns('שמירה','מחיקת השלב','<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>')},
   attach:c=>{const f=file(c.file),l=!assets||(f&&last(f).url);return head(f?'גרסה חדשה: <bdi>'+esc(f.name)+'</bdi>':!c.stage?'העלאת קובץ':'צירוף ל'+(c.row?'שלב: '+esc(row(c.row)?.part):'נושא: '+esc(stage(c.stage)?.title)))+(!f&&!c.stage?`<label>לאיזה נושא?<select class="in" id="a-stage">${S.stages.map((s,i)=>`<option value="${esc(s.id)}">${i+1}. ${esc(s.title)}</option>`).join('')}</select></label>`:'')+`<div class="seg" style="margin-top:14px"><label><input type="radio" name="src" id="a-sfile" value="file"${l?'':' checked'}${assets?'':' disabled'}><span>קובץ מהמחשב</span></label><label><input type="radio" name="src" id="a-slink" value="link"${l?' checked':''}><span>קישור לקובץ</span></label></div>
     <label id="a-lf">קובץ<input type="file" id="a-file"></label><label id="a-ll">קישור מ-Google Drive או OneDrive<input type="url" id="a-url" dir="ltr" placeholder="https://"></label>
-    ${f?'':`<label>שם שיופיע באתר<input id="a-name" maxlength="160"></label><label>סוג<select class="in" id="a-kind">${opt(KIND,c.kind||'word')}</select></label><label>הערה<input id="a-note" maxlength="300"></label>`}${PUB?`<label>השם שלך, לא חובה<input id="a-by" maxlength="40" autocomplete="name" value="${esc(SITE.name())}"></label><p class="none" style="margin-top:14px;font-size:15px">הקובץ יהיה גלוי לכל מי שנכנס לאתר. לא להעלות מסמכים עם תעודת זהות, טלפון או חתימה. עד 25 MB.</p>`:''}`+btns(f?'שמירת הגרסה':'צירוף')},
+    ${f?'':`<label>שם שיופיע באתר<input id="a-name" maxlength="160"></label><label>סוג<select class="in" id="a-kind">${opt(KIND,c.kind||'word')}</select></label><label>הערה<input id="a-note" maxlength="300"></label>`}${PUB?`<label>מצב הנושא אחרי ההעלאה<select class="in" id="a-status">${opt(ST,stt(stage(c.stage||f?.stage)||S.stages[0]||{}))}</select></label><label>השם שלך, לא חובה<input id="a-by" maxlength="40" autocomplete="name" value="${esc(SITE.name())}"></label><p class="none" style="margin-top:14px;font-size:15px">הקובץ יהיה גלוי לכל מי שנכנס לאתר. לא להעלות מסמכים עם תעודת זהות, טלפון או חתימה. עד 25 MB.</p>`:''}`+btns(f?'שמירת הגרסה':'צירוף')},
   file:c=>{const f=file(c.id);if(!f)return '';return head('<bdi>'+esc(f.name)+'</bdi>')+(W?`<label>שם שיופיע באתר<input id="f-name" required maxlength="160" value="${esc(f.name)}"></label><label>סוג<select class="in" id="f-kind">${opt(KIND,f.kind)}</select></label><label>הערה<input id="f-note" maxlength="300" value="${esc(f.note)}"></label>`:f.note?`<p class="txt">${esc(f.note)}</p>`:'')+`<h3 style="margin-top:20px">גרסאות</h3><ul class="vers">${(f.versions||[]).map((v,i)=>`<li><bdi>${esc(v.name||v.url)}</bdi><span>${esc([i?'':'עדכנית',day(v.at),v.by,size(v.size)].filter(Boolean).join(' · '))}</span>${PUB&&up(v)&&isPdf(f,v)?`<button type="button" class="lnk" data-act="open" data-id="${esc(f.id)}" data-v="${i}">פתיחה</button>`:web(v.url)||isPdf(f,v)&&blob(v)?`<a class="lnk" href="${esc(web(v.url)||blob(v))}" target="_blank" rel="noopener">פתיחה</a>`:`<button type="button" class="lnk" data-act="view" data-id="${esc(f.id)}" data-v="${i}">פתיחה</button>`}${blob(v)&&downloads?`<button type="button" class="lnk" data-act="save" data-id="${esc(f.id)}" data-v="${i}">שמירה למחשב</button>`:''}</li>`).join('')}</ul>`+(W?btns('שמירה','מחיקת הקובץ','<button type="button" class="btn" data-act="version">גרסה חדשה</button>'):'<div class="row"><button type="button" class="btn" data-act="close">סגירה</button></div>')},
-  view:c=>{const f=file(c.id),v=f?.versions?.[c.v||0];if(!v)return '';const u=blob(v),t=v.type||'',im=/^image/.test(t)||/^figs/.test(v.path||'');const d=deck(v);if(d)return head('<bdi>'+esc(f.name)+'</bdi>')+`<div class="deck${v.doc?' doc':''}" tabindex="0" aria-label="${v.doc?'עמודי המסמך':'שקפי המצגת'}">${d.map((p,i)=>`<img src="${p}"${v.doc?' class="inv"':''} alt="${v.doc?'עמוד':'שקף'} ${i+1} מתוך ${d.length}${v.titles?.[i]?': '+esc(v.titles[i]):''}"${i>1?' loading="lazy"':''}>`).join('')}</div><p class="msg" id="d-msg" role="alert"></p><div class="row">${v.doc?'':`<button type="button" class="btn" data-act="prev">הקודם</button><span id="d-n" aria-live="polite">1 מתוך ${d.length}</span><button type="button" class="btn main" data-act="next">הבא</button>${document.fullscreenEnabled?'<button type="button" class="btn" data-act="wide">מסך מלא</button>':''}`}${u?`<a class="btn" href="${u}" target="_blank" rel="noopener">פתיחה כ-PDF</a>`:''}${v.source?`<a class="btn" href="${esc(v.source)}" download>הורדת PowerPoint</a>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`;
-    return head('<bdi>'+esc(f.name)+'</bdi>')+(im?`<div class="zoom" id="zoom" dir="ltr" role="group" aria-label="הגרף או התמונה">${pic(v,says(f),'')}</div>${f.note?`<p class="why"><b>מה רואים:</b> ${esc(f.note)}</p>`:''}`:/^video/.test(t)?`<video ${PUB&&up(v)?'data-src':'src'}="${u}" controls></video>`:isText(v)?'<pre dir="ltr" id="code">טוען...</pre>':PUB&&up(v)?`<p>${OFFICE.test(v.path)?'אפשר לצפות בקובץ בדפדפן, בתצוגה של Microsoft, או להוריד אותו.':'את הקובץ הזה פותחים אחרי הורדה למחשב.'}</p>`:'<p>אי אפשר להציג את הקובץ כאן.</p>')+`<p class="msg" id="d-msg" role="alert"></p><div class="row">${isText(v)?'<button type="button" class="btn main" data-act="copy">העתקת הקוד</button>':''}${PUB&&up(v)&&OFFICE.test(v.path)?`<a class="btn main" href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(u)}" target="_blank" rel="noopener">צפייה בדפדפן</a>`:''}${im?'<button type="button" class="btn main" data-act="zoom" aria-pressed="false">הגדלה נוספת</button>':''}${downloads?`<button type="button" class="btn" data-act="save" data-id="${esc(f.id)}" data-v="${c.v||0}">שמירה למחשב</button>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`}
+  view:c=>{const f=file(c.id),v=f?.versions?.[c.v||0];if(!v)return '';const u=blob(v),t=v.type||'',im=/^image/.test(t)||/^figs/.test(v.path||'');const d=deck(v);if(d)return head('<bdi>'+esc(f.name)+'</bdi>')+`<div class="deck${isDoc(v)?' doc':''}" tabindex="0" aria-label="${isDoc(v)?'עמודי המסמך':'שקפי המצגת'}">${d.map((p,i)=>`<img src="${p}"${isDoc(v)?' class="inv"':''} alt="${isDoc(v)?'עמוד':'שקף'} ${i+1} מתוך ${d.length}${v.titles?.[i]?': '+esc(v.titles[i]):''}"${i>1?' loading="lazy"':''}>`).join('')}</div>${pages(v)?.total>d.length?`<p class="none" style="margin-top:10px">מוצגים ${d.length} העמודים הראשונים מתוך ${pages(v).total}. לקובץ המלא: שמירה למחשב.</p>`:''}<p class="msg" id="d-msg" role="alert"></p><div class="row">${isDoc(v)?'':`<button type="button" class="btn" data-act="prev">הקודם</button><span id="d-n" aria-live="polite">1 מתוך ${d.length}</span><button type="button" class="btn main" data-act="next">הבא</button>${document.fullscreenEnabled?'<button type="button" class="btn" data-act="wide">מסך מלא</button>':''}`}${up(v)?`${OFFICE.test(v.path)?`<a class="btn" href="${office(u)}" target="_blank" rel="noopener">צפייה בדפדפן</a>`:`<button type="button" class="btn" data-act="open" data-id="${esc(f.id)}" data-v="${c.v||0}">פתיחה כ-PDF</button>`}<button type="button" class="btn" data-act="save" data-id="${esc(f.id)}" data-v="${c.v||0}">שמירה למחשב</button>`:u?`<a class="btn" href="${u}" target="_blank" rel="noopener">פתיחה כ-PDF</a>`:''}${v.source?`<a class="btn" href="${esc(v.source)}" download>הורדת PowerPoint</a>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`;
+    return head('<bdi>'+esc(f.name)+'</bdi>')+(im?`<div class="zoom" id="zoom" dir="ltr" role="group" aria-label="הגרף או התמונה">${pic(v,says(f),'')}</div>${f.note?`<p class="why"><b>מה רואים:</b> ${esc(f.note)}</p>`:''}`:/^video/.test(t)?`<video ${PUB&&up(v)?'data-src':'src'}="${u}" controls></video>`:isText(v)?'<pre dir="ltr" id="code">טוען...</pre>':PUB&&up(v)?(OFFICE.test(v.path)?`<iframe class="ms" src="${office(u,'embed')}" title="${esc(f.name)}"></iframe>`:'<p>את הקובץ הזה פותחים אחרי הורדה למחשב.</p>'):'<p>אי אפשר להציג את הקובץ כאן.</p>')+`<p class="msg" id="d-msg" role="alert"></p><div class="row">${isText(v)?'<button type="button" class="btn main" data-act="copy">העתקת הקוד</button>':''}${PUB&&up(v)&&OFFICE.test(v.path)?`<a class="btn main" href="${office(u)}" target="_blank" rel="noopener">צפייה בדפדפן</a>`:''}${im?'<button type="button" class="btn main" data-act="zoom" aria-pressed="false">הגדלה נוספת</button>':''}${downloads?`<button type="button" class="btn" data-act="save" data-id="${esc(f.id)}" data-v="${c.v||0}">שמירה למחשב</button>`:''}<button type="button" class="btn" data-act="close">סגירה</button></div>`}
 };
 function form(kind,ctx={},vals){
   const h=FORM[kind](ctx);if(!h)return;D={kind,ctx};dlg.className=kind==='view'?'wide':'';dlg.innerHTML=`<form method="dialog" novalidate>${h}</form>`;
@@ -412,7 +417,7 @@ const at=()=>{const k=$('.deck',dlg);return k?Math.round(Math.abs(k.scrollLeft)/
 function turn(by){const l=dlg.querySelectorAll('.deck img'),i=Math.max(0,Math.min(l.length-1,at()+by));l[i]?.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})}
 function src(){const l=$('#a-slink').checked;$('#a-lf').hidden=l;$('#a-ll').hidden=!l}
 function picked(f){
-  const x=ext(f.name),k=kindOf(x);if($('#a-kind')){$('#a-kind').value=k;if(!$('#a-name').value)$('#a-name').value=f.name}
+  const x=ext(f.name),k=kindOf(x);if($('#a-kind')){$('#a-kind').value=k;if(!$('#a-name').value)$('#a-name').value=PUB?f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim():f.name}
   if(takes(x))return say('');
   if(PUB)return say(`אי אפשר להעלות קובץ מסוג ${x||'לא ידוע'}. אפשר Word, PowerPoint, Excel, PDF, MATLAB, תמונות, סרטונים ו-ZIP.`);
   $('#a-slink').checked=true;src();
@@ -442,10 +447,13 @@ const SUBMIT={
   file:c=>db.doc('files/'+c.id).update({name:val('f-name'),kind:$('#f-kind').value,note:val('f-note')}),
   attach:async c=>{
     if($('#a-by'))SITE.name(val('a-by'));if($('#a-stage'))c={...c,stage:$('#a-stage').value};
+    const sid=c.stage||file(c.file)?.stage,state=$('#a-status')?.value;
     let v;if($('#a-slink').checked){const u=web(val('a-url'));if(!u)throw {say:'הדבק קישור מלא שמתחיל ב-https://'};v={url:u,name:c.file?'':val('a-name'),at:Date.now()}}
     else{const f=$('#a-file').files[0];if(!f)throw {say:'בחר קובץ.'};say('מעלה...');v=await store(f)}
     if(c.file){const f=file(c.file);if(v.url)v.name=f.name;await db.doc('files/'+c.file).update({versions:[v,...(f.versions||[])].slice(0,40)})}
     else await newFile(c,v,val('a-name')||(v.url?'קישור':v.name),$('#a-kind').value,val('a-note'));
+    if(state&&stage(sid)&&stt(stage(sid))!==state)await db.doc('stages/'+sid).update({status:state});
+    if(PUB)SITE.watch();
   }
 };
 dlg.addEventListener('submit',async e=>{
@@ -454,7 +462,7 @@ dlg.addEventListener('submit',async e=>{
   const b=$('#d-ok');b.disabled=true;try{await SUBMIT[k](D.ctx);dlg.close();toast(PUB?'נשמר. אצל מי שצופה באתר זה יופיע תוך כמה דקות.':'נשמר')}catch(x){say(why(x));b.disabled=false}
 });
 dlg.addEventListener('close',()=>{D=null;dlg.innerHTML=''});
-dlg.addEventListener('change',e=>{if(e.target.dataset.pref)return prefs({[e.target.dataset.pref]:e.target.value});if(e.target.name==='src'){src();say('')}if(e.target.id==='a-file'&&e.target.files[0])picked(e.target.files[0])});
+dlg.addEventListener('change',e=>{if(e.target.id==='a-stage')$('#a-status').value=stt(stage(e.target.value));if(e.target.dataset.pref)return prefs({[e.target.dataset.pref]:e.target.value});if(e.target.name==='src'){src();say('')}if(e.target.id==='a-file'&&e.target.files[0])picked(e.target.files[0])});
 
 /* Deleting: the records go at once, stored files only when the undo has passed. */
 async function purge(){const t=trash;trash=null;if(!t||!assets)return;for(const a of t.assets)try{await assets.delete(a)}catch{}if(t.assets.length)meter()}
@@ -507,7 +515,7 @@ document.addEventListener('click',async e=>{
     copy:async()=>{try{await navigator.clipboard.writeText($('#code').textContent);b.textContent='הועתק'}catch{say('ההעתקה נחסמה. אפשר לסמן את הקוד ולהעתיק.')}}
   })[d.act]?.();
 });
-$('#topic').addEventListener('change',async e=>{if(e.target.id==='t-status')try{await db.doc('stages/'+view).update({status:e.target.value})}catch(x){$('#topic')._h='';show();toast(why(x))}});
+$('#topic').addEventListener('change',async e=>{if(e.target.id==='t-status')try{await db.doc('stages/'+view).update({status:e.target.value})}catch(x){$('#topic')._h='';show();toast(why(x));return}if(e.target.id==='t-status')toast('מצב הנושא נשמר: '+ST[e.target.value])});
 $('#quick').addEventListener('submit',async e=>{
   e.preventDefault();const i=$('#q-new'),t=i.value.trim(),s=view;if(!t)return i.focus();
   i.value='';try{await db.collection('rows').doc().set({stage:s,part:t,result:'',order:top1(S.rows.filter(r=>r.stage===s))})}catch(x){i.value=t;toast(why(x))}i.focus();
@@ -521,7 +529,7 @@ document.addEventListener('drop',async e=>{
   if(!e.dataTransfer.files.length)return;e.preventDefault();const z=over;mark(null);if(!z)return;
   const [s,r]=z.dataset.drop.split('|'),fs=[...e.dataTransfer.files];let left=null,n=0;
   for(const f of fs){if(!assets||!takes(ext(f.name))){left??=f;continue}toast('מעלה את '+f.name);try{await newFile({stage:s,row:r},await store(f),f.name,kindOf(ext(f.name)));n++}catch(x){return toast(why(x))}}
-  if(n)toast(n>1?n+' קבצים צורפו':'הקובץ צורף');if(left){form('attach',{stage:s,row:r});picked(left)}
+  if(n&&PUB)SITE.watch();if(n)toast(n>1?n+' קבצים צורפו':'הקובץ צורף');if(left){form('attach',{stage:s,row:r});picked(left)}
 });
 addEventListener('hashchange',()=>{if(dlg.open)dlg.close();show()});
 dlg.addEventListener('keydown',e=>{if($('.deck:not(.doc)',dlg)&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?1:-1)}});

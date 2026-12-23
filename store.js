@@ -25,6 +25,13 @@
   const snap=p=>({id:p.split('/').pop(),exists:p in D,data:()=>D[p],metadata:{fromCache:false}});
   const list=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(snap),metadata:{fromCache:false}});
   const tell=()=>subs.forEach(f=>f());
+  /* Page pictures are made by a job in the files repository. Editors ask for them fresh, visitors from the public copy. */
+  async function pics(){
+    try{const j=ok?JSON.parse(from64((await call('GET','pages/index.json')).content)):await get(RAW+'pages/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{});
+      const a=JSON.stringify(j);if(a!==JSON.stringify(window.SITE.pages)){window.SITE.pages=j;tell()}}catch{}
+  }
+  let watching=0;
+  function watch(){clearInterval(watching);let n=0;watching=setInterval(()=>{pics();if(++n>18)clearInterval(watching)},20000)}
   async function pull(){
     if(key){
       try{const r=await call('GET','content.json');sha=r.sha;D=JSON.parse(from64(r.content)).docs;ok=online=true;return}
@@ -33,7 +40,6 @@
     const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
     try{const r=await fetch(RAW+'content.json',{cache:'no-cache',signal:c.signal});if(r.ok){D=(await r.json()).docs;online=true}}catch{}finally{clearTimeout(t)}
   }
-  const ready=pull();
   const apply=(d,o)=>{const x={...d};if(o.op==='delete')delete x[o.path];else x[o.path]=o.op==='update'?{...(d[o.path]||{}),...o.data}:o.data;return x};
   /* One save at a time. If someone else saved first, take their version, put this change on top and try again. */
   let line=Promise.resolve();
@@ -60,7 +66,7 @@
   const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}};
   /* Code that ships with the site is read from data.js, so it also opens without a connection. */
   const get=window.fetch.bind(window);window.fetch=(u,...a)=>u in window.SITE_TEXT?Promise.resolve(new Response(window.SITE_TEXT[u])):get(u,...a);
-  window.SITE={repo:REPO,raw:RAW,fresh:()=>fresh,isEditor:()=>ok,expired:false,
+  window.SITE={repo:REPO,raw:RAW,pages:{},watch,fresh:()=>fresh,isEditor:()=>ok,expired:false,
     name:n=>n===undefined?mem.get('edit-name'):mem.set('edit-name',n.trim().slice(0,40)),
     editLink:()=>location.origin+location.pathname+'#edit='+key,
     leave(){mem.set('edit-key','');location.hash='contents';location.reload()},
@@ -77,9 +83,10 @@
       catch(e){key=old;throw e.status===403||e.status===404||e.status===401?err('perm','למפתח אין הרשאת כתיבה. ב-Permissions צריך Contents: Read and write, ובמאגרים צריך gunshot-radar-files.'):e}
       mem.set('edit-key',k);return location.origin+location.pathname+'#edit='+k}
   };
+  const ready=pull();ready.then(pics);
   const parts={db,downloads,user:{can:async()=>{await ready;return ok}},assets:null};
   window.claude={use:async n=>{await ready;return n==='assets'?(ok?assets:null):parts[n]||null}};
   /* Editors see each other's changes when they come back to the page. */
   let seen=Date.now();
-  addEventListener('focus',async()=>{if(!ok||Date.now()-seen<20000)return;seen=Date.now();const s=sha;await line.catch(()=>{});try{const r=await call('GET','content.json');if(r.sha!==s){sha=r.sha;D=JSON.parse(from64(r.content)).docs;tell()}}catch{}});
+  addEventListener('focus',async()=>{if(!ok||Date.now()-seen<20000)return;seen=Date.now();const s=sha;await line.catch(()=>{});try{const r=await call('GET','content.json');if(r.sha!==s){sha=r.sha;D=JSON.parse(from64(r.content)).docs;tell()}pics()}catch{}});
 })();
