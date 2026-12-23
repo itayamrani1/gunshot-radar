@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ar0L5ZBH2bgwcBWpmsxtZR51zhsjD8B/l70lDKAlw/4=' 'sha256-S7bYkVya00wJAFtFIjUilelzN62mdse7GiSkOVJzgok='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-src https://view.officeapps.live.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Ar0L5ZBH2bgwcBWpmsxtZR51zhsjD8B/l70lDKAlw/4=' 'sha256-7LcZK1lU3rsQ443mQP9BlhdmXJad7AZ7PioY0R9f6RQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://raw.githubusercontent.com; media-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-src https://view.officeapps.live.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--band:#000;--mint:#12382a;--sand:#40300a;--teal:#8cc8ee;--bg:#000;--panel:#12161b;--ink:#e9edf2;--sub:#b0bac5;--line:#2c343d;--edge:#6b7783;--act:#94cdf0;--bad:#f2a79f}
+:root{color-scheme:dark;--band:#000;--mint:#12382a;--sand:#40300a;--wait:#ebc764;--teal:#8cc8ee;--bg:#000;--panel:#12161b;--ink:#e9edf2;--sub:#b0bac5;--line:#2c343d;--edge:#6b7783;--act:#94cdf0;--bad:#f2a79f}
 html{background:var(--bg)}
-html.light{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}html.light .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}html.light .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}html.light .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}html.light .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}html.light .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}html.light .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
+html.light{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--wait:#7a5800;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}html.light .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}html.light .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}html.light .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}html.light .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}html.light .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}html.light .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
 .c0{--c:#94cdf0;--t:#10171a;--e:#2f424d}.c1{--c:#82d3c1;--t:#0e1715;--e:#2a443e}.c2{--c:#f5ab95;--t:#1b1310;--e:#4e3730}.c3{--c:#bfe39d;--t:#151911;--e:#3d4932}.c4{--c:#ebc764;--t:#1a160b;--e:#4b4020}.c5{--c:#f0a5c4;--t:#1a1216;--e:#4d353f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;--z:1}html.s1{zoom:1.2;--z:1.2}html.s2{zoom:1.45;--z:1.45}
@@ -94,7 +94,8 @@ select.st option{background:var(--bg);color:var(--ink)}
 @media(max-width:480px){.toc a{grid-template-columns:3.1rem minmax(0,1fr);padding:14px 12px}.toc .st{grid-column:2;justify-self:start;margin-top:7px;min-height:28px;min-width:0}}
 .pt{font-size:clamp(28px,3.6vw,38px);margin-block:30px 18px}
 .lead{color:var(--sub);margin-bottom:18px;max-width:66ch}:is(h1,h2):focus{outline:none}
-.toc .res{color:var(--ink);margin-top:3px}
+.toc .res{color:var(--ink);margin-top:3px}.toc .wy{margin-top:3px;color:var(--wait)}.toc .wy b{display:inline;font-size:inherit}.gy{grid-column:2/-1;font-size:14px;color:var(--sub);line-height:1.35}
+.card ul.todo-l{list-style:none;padding:0}.todo-l li{display:flex;gap:10px;align-items:baseline;padding-block:4px}.todo-l u{text-decoration:none;color:var(--c);font-weight:700;min-width:1em}.todo-l label{display:flex;gap:10px;align-items:baseline;cursor:pointer;min-height:32px}.todo-l input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--act);translate:0 4px}.todo-l input:checked+span{color:var(--sub);text-decoration:line-through}
 
 .how{padding-inline-start:1.4em;max-width:62ch}.how li{margin-bottom:22px;padding-inline-start:6px}.how .btn{margin-bottom:6px}.how input{margin-top:6px}#editbar{margin-top:6px}#editbar .lnk{margin-inline-start:12px}
 .half{display:inline-block;width:11px;height:11px;border:2px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,#0000 50%);vertical-align:-1px}
@@ -195,7 +196,7 @@ dialog img,dialog video{display:block;max-width:100%;max-height:calc(64vh/var(--
 #toast{position:fixed;inset-inline:16px;bottom:18px;margin-inline:auto;width:fit-content;max-width:min(560px,calc(100vw - 32px));background:#1b2127;color:#fff;border:1px solid #6b7783;border-radius:8px;padding:11px 18px;display:flex;gap:16px;align-items:center;z-index:9}
 #toast button{color:#bfe3da;border:0;background:none;font-weight:700;min-height:36px}
 @media print{
-:root:root{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}:root:root .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}:root:root .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}:root:root .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}:root:root .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}:root:root .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}:root:root .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
+:root:root{color-scheme:light;--band:#fff;--mint:#cdebd9;--sand:#ffe6b0;--wait:#7a5800;--teal:#1d6fa5;--bg:#fff;--panel:#eef3f7;--ink:#1b2430;--sub:#465465;--line:#cfd8e1;--edge:#6b7783;--act:#1b6496;--bad:#b23a2e}:root:root .c0{--c:#1b6496;--t:#e1eff9;--e:#98b9d0}:root:root .c1{--c:#1a7362;--t:#dcf3ec;--e:#98c0b8}:root:root .c2{--c:#b0482f;--t:#fde9e2;--e:#dbada1}:root:root .c3{--c:#45691f;--t:#e6f2d6;--e:#abbc9a}:root:root .c4{--c:#856000;--t:#fdf1cf;--e:#c8b78c}:root:root .c5{--c:#a53a68;--t:#fce6ef;--e:#d6a6bb}
 :root:root{zoom:1}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 nav,footer,dialog,.skip,.back,.turn,.btn,.lnk,.quick,#toast,#note,#tools{display:none!important}
 :root:root .inv{filter:none}:root:root img.drk{display:none!important}:root:root img.lit{display:block!important}
@@ -206,7 +207,7 @@ body{font-size:11.5pt}.wrap{max-width:none;padding-inline:0}.ps{padding-block:16
 <dialog id="dlg" aria-labelledby="d-h"></dialog>
 <div id="toast" role="status" hidden></div>
 
-<script src="data.js?v=1839deb3"></script>
+<script src="data.js?v=0dd2e602"></script>
 <script src="store.js?v=84773bed"></script>
 <script>
 {
@@ -267,6 +268,8 @@ const months=v=>{const d=new Date(),c=d.getFullYear()*12+d.getMonth(),l=S.stages
 /* ---------- pieces ---------- */
 const SIGN={done:'✓',doing:'',todo:'○'},chip=s=>`<u aria-hidden="true"${stt(s)==='doing'?' class="half"':''}>${SIGN[stt(s)]}</u>${ST[stt(s)]}`,hue=i=>'c'+i%6;
 const E=()=>W&&edit;
+/* Why a topic is still open, and what is left to finish. A finished line starts with a check mark. */
+const why1=s=>stt(s)==='doing'&&s.why?s.why:'',left=s=>String(s.missing||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({ok:/^✓/.test(x),t:x.replace(/^✓\s*/,'')}));
 /* The public copy carries its content in data.js. Only there does the address belong to the site itself. */
 const PUB=!!window.SITE_DATA;
 const count=(v,d)=>{const n=pages(v)?.total||d.length;return n===1?(isDoc(v)?'עמוד אחד':'שקף אחד'):n+(isDoc(v)?' עמודים':' שקפים')};
@@ -285,14 +288,14 @@ const put=(id,h)=>{const e=$('#'+id);if(e._h!==h){e._h=h;e.innerHTML=h}};
 function contents(){
   const m=S.meta;if(m.title)$('#h-title').textContent=m.title;$('#h-about').textContent=m.about||'';
   put('h-who',[['מגישים',m.team],['מנחים',m.advisors],['מוסד',m.place]].filter(x=>x[1]).map(x=>`<div><b>${x[0]}:</b> ${esc(x[1])}</div>`).join('')+(E()?'<button class="lnk" data-act="meta">עריכת פרטי הפרויקט</button>':''));
-  put('toc',S.stages.map((s,i)=>`<li class="${hue(i)}" data-drop="${esc(s.id)}|"><a class="${stt(s)}" href="#${esc(s.id)}"><i>${i+1}</i><div><b>${esc(s.title)}</b><span>${esc(s.goal)}</span>${stt(s)==='done'&&s.finding?`<span class="res">${esc(s.finding)}</span>`:''}</div><em class="st ${stt(s)}">${chip(s)}</em></a></li>`).join(''));
+  put('toc',S.stages.map((s,i)=>`<li class="${hue(i)}" data-drop="${esc(s.id)}|"><a class="${stt(s)}" href="#${esc(s.id)}"><i>${i+1}</i><div><b>${esc(s.title)}</b><span>${esc(s.goal)}</span>${stt(s)==='done'&&s.finding?`<span class="res">${esc(s.finding)}</span>`:''}${why1(s)?`<span class="wy"><b>למה בתהליך:</b> ${esc(why1(s))}</span>`:''}</div><em class="st ${stt(s)}">${chip(s)}</em></a></li>`).join(''));
   const c=k=>S.stages.filter(s=>stt(s)===k).length;$('#prog').textContent=`${c('done')} מתוך ${S.stages.length} נושאים הושלמו, ${c('doing')} בתהליך.`;
   $('#addstage').hidden=!E();$('#share').hidden=!PUB;
 }
 function schedule(){
   const sp=S.stages.map(span),all=sp.flatMap(x=>x||[]),lo=Math.min(...all),n=all.length?Math.max(...all)-lo+1:0,d=new Date(),now=d.getFullYear()*12+d.getMonth()-lo,mark=n&&now>=0&&now<n?`<i class="now" style="grid-column:${now+1}"></i>`:'';
   $('#gantt').style.setProperty('--n',n||1);
-  put('gantt',(n?`<div class="gr head"><span></span><div class="cells">${Array.from({length:n},(_,i)=>`<span${i===now?' class="now"':''}>${SH[(lo+i)%12]}</span>`).join('')}</div></div>`:'')+S.stages.map((s,i)=>{const p=sp[i];return `<a class="gr ${stt(s)} ${hue(i)}" href="#${esc(s.id)}"><span class="gt"><i>${i+1}</i><b>${esc(s.title)}</b><small>${chip(s)}<span class="vh">, ${esc(when(s))}</span></small></span>${n?`<span class="cells" title="${esc(when(s))}">${mark}${p?`<i class="bar" style="grid-column:${p[0]-lo+1}/${p[1]-lo+2}"></i>`:''}</span>`:''}</a>`}).join(''));
+  put('gantt',(n?`<div class="gr head"><span></span><div class="cells">${Array.from({length:n},(_,i)=>`<span${i===now?' class="now"':''}>${SH[(lo+i)%12]}</span>`).join('')}</div></div>`:'')+S.stages.map((s,i)=>{const p=sp[i];return `<a class="gr ${stt(s)} ${hue(i)}" href="#${esc(s.id)}"><span class="gt"><i>${i+1}</i><b>${esc(s.title)}</b><small>${chip(s)}<span class="vh">, ${esc(when(s))}</span></small>${why1(s)?`<span class="gy">${esc(why1(s))}</span>`:''}</span>${n?`<span class="cells" title="${esc(when(s))}">${mark}${p?`<i class="bar" style="grid-column:${p[0]-lo+1}/${p[1]-lo+2}"></i>`:''}</span>`:''}</a>`}).join(''));
 }
 function filesView(){
   $('#upload').hidden=!W;
@@ -304,12 +307,12 @@ function filesView(){
   put('flist',h||`<p class="none" style="padding-block:20px">${q?'לא נמצא קובץ כזה.':'עוד לא צורפו קבצים. מצרפים אותם בתוך דף הנושא.'}</p>`);
 }
 function topic(){
-  const s=stage(view);if(!s)return;const i=S.stages.indexOf(s),rows=S.rows.filter(r=>r.stage===s.id),fs=S.files.filter(f=>f.stage===s.id),own=fs.filter(f=>!f.row||!rows.some(r=>r.id===f.row)),miss=String(s.missing||'').split('\n').map(x=>x.trim()).filter(Boolean),ed=E();
+  const s=stage(view);if(!s)return;const i=S.stages.indexOf(s),rows=S.rows.filter(r=>r.stage===s.id),fs=S.files.filter(f=>f.stage===s.id),own=fs.filter(f=>!f.row||!rows.some(r=>r.id===f.row)),miss=left(s),ed=E();
   $('#v-topic').dataset.drop=s.id+'|';$('#v-topic').className='ch '+hue(i);
   const line=(k,t,h)=>`<div class="${k}"><dt>${t}</dt><dd>${h}</dd></div>`;
   put('topic',`<a class="back" href="#contents">חזרה לתוכן העניינים</a><div class="top"><h1><i>${i+1}</i>${esc(s.title)}</h1>
     <div class="meta">${W?`<select class="st ${stt(s)}" id="t-status" aria-label="מצב הנושא" title="לחיצה משנה את מצב הנושא">${opt(ST,stt(s))}</select>`:`<span class="st ${stt(s)}">${chip(s)}</span>`}<span>${esc(when(s))}</span>${PUB?'<button class="lnk" data-act="share">שיתוף הנושא</button>':''}${ed?`<button class="btn" data-act="stage" data-id="${esc(s.id)}">עריכת הנושא</button>`:''}</div></div>
-    <dl class="card">${line('','המטרה',`<span class="txt">${esc(s.goal)}</span>`)}${line('find','התוצאה',s.finding?`<span class="txt">${esc(s.finding)}</span>`:'<span class="none">עוד אין תוצאה</span>')}${line('','הקבצים',own.map(f=>f.kind==='image'?picHTML(f):fileHTML(f)).join('')+(own.length?'':'<span class="none">עוד לא צורף קובץ. </span>')+(W?`<div style="margin-top:8px">${add(s.id,'','','צירוף קובץ').replace('"lnk"','"btn"')}</div>`:''))}${miss.length?line('','מה חסר באתר',`<ul>${miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}${s.who?line('','ביצעו',esc(s.who)):''}</dl>
+    <dl class="card">${line('','המטרה',`<span class="txt">${esc(s.goal)}</span>`)}${stt(s)==='doing'&&(s.why||W)?line('','למה בתהליך',s.why?`<span class="txt">${esc(s.why)}</span>`:`<span class="none">עוד לא נכתב. </span><button class="lnk" data-act="stage" data-id="${esc(s.id)}" data-focus="s-why">הוספה</button>`):''}${miss.length?line('','מה נשאר להשלים',`<ul class="todo-l">${miss.map((m,k)=>`<li>${W?`<label><input type="checkbox" data-left="${k}"${m.ok?' checked':''}><span>${esc(m.t)}</span></label>`:`<u aria-hidden="true">${m.ok?'✓':'○'}</u><span>${esc(m.t)}${m.ok?'<span class="vh"> (הושלם)</span>':''}</span>`}</li>`).join('')}</ul>${W?`<button class="lnk" data-act="stage" data-id="${esc(s.id)}" data-focus="s-missing">עריכת הרשימה</button>`:''}`):''}${line('find','התוצאה',s.finding?`<span class="txt">${esc(s.finding)}</span>`:'<span class="none">עוד אין תוצאה</span>')}${line('','הקבצים',own.map(f=>f.kind==='image'?picHTML(f):fileHTML(f)).join('')+(own.length?'':'<span class="none">עוד לא צורף קובץ. </span>')+(W?`<div style="margin-top:8px">${add(s.id,'','','צירוף קובץ').replace('"lnk"','"btn"')}</div>`:''))}${s.who?line('','ביצעו',esc(s.who)):''}</dl>
     <h2>שלב אחר שלב</h2>${fs.some(f=>f.kind==='image')?'<p class="lead" style="margin:0">לחיצה על גרף מגדילה אותו ומסבירה מה רואים בו.</p>':''}${rows.length?`<ol class="steps">${rows.map((r,k)=>{
       const f=fs.filter(x=>x.row===r.id),img=f.filter(x=>x.kind==='image'),doc=f.filter(x=>x.kind!=='image');
       return `<li class="${img.length?'has':''}" data-drop="${esc(s.id)}|${esc(r.id)}"><i>${k+1}</i><div><h3>${esc(r.part)}</h3><p class="txt${r.result?'':' none'}">${esc(r.result||'עוד אין תוצאה')}</p>${doc.map(fileHTML).join('')}${ed?`<div class="acts"><button class="lnk" data-act="row" data-id="${esc(r.id)}">עריכה</button>${add(s.id,r.id,'image','צירוף גרף')}${add(s.id,r.id,'matlab','צירוף קוד או קובץ')}</div>`:''}</div>${img.length?`<div class="pcol">${img.map(picHTML).join('')}</div>`:''}</li>`}).join('')}</ol>`:'<p class="none">עוד אין שלבים בנושא הזה.</p>'}`);
@@ -342,7 +345,7 @@ function all(){
   const m=S.meta,fig=f=>`<figure>${pic(last(f),f.name,'')}<figcaption><b>${esc(f.name)}</b>${f.note?'. '+esc(f.note):''}</figcaption></figure>`;
   put('all',`<h1 class="pt" style="margin-bottom:8px">${esc(m.title)}</h1><p>${esc(m.about)}</p><p class="lead" style="margin:10px 0 0">${[['מגישים',m.team],['מנחים',m.advisors],['מוסד',m.place]].filter(x=>x[1]).map(x=>`${x[0]}: ${esc(x[1])}`).join('<br>')}</p><div class="row" style="margin-bottom:26px">${self===top?'<button class="btn main" data-act="print">הדפסה או שמירה כ-PDF</button>':''}<a class="btn" href="#contents">חזרה לתוכן העניינים</a></div>`+
   S.stages.map((s,i)=>{const rows=S.rows.filter(r=>r.stage===s.id),fs=S.files.filter(f=>f.stage===s.id),img=fs.filter(f=>f.kind==='image'),full=rows.filter(r=>r.result||img.some(f=>f.row===r.id)),plan=rows.filter(r=>!full.includes(r)),loose=img.filter(f=>!rows.some(r=>r.id===f.row));
-    return `<section class="ps ${hue(i)}"><h2><i>${i+1}</i>${esc(s.title)}</h2><p class="lead" style="margin-bottom:8px">${ST[stt(s)]}${when(s)?', '+esc(when(s)):''}${s.who?'. ביצעו: '+esc(s.who):''}</p><p><b>המטרה:</b> ${esc(s.goal)}</p>${s.finding?`<p><b>התוצאה:</b> ${esc(s.finding)}</p>`:''}${loose.length?`<div class="pics">${loose.map(fig).join('')}</div>`:''}${full.map(r=>{const g=img.filter(f=>f.row===r.id);return `<div class="rw"><h3>${esc(r.part)}</h3>${r.result?`<p class="txt">${esc(r.result)}</p>`:''}${g.length?`<div class="pics">${g.map(fig).join('')}</div>`:''}</div>`}).join('')}${plan.length?`<p style="margin-top:10px"><b>עוד לפנינו:</b> ${plan.map(r=>esc(r.part)).join(', ')}.</p>`:''}</section>`}).join('')+
+    return `<section class="ps ${hue(i)}"><h2><i>${i+1}</i>${esc(s.title)}</h2><p class="lead" style="margin-bottom:8px">${ST[stt(s)]}${when(s)?', '+esc(when(s)):''}${s.who?'. ביצעו: '+esc(s.who):''}</p>${why1(s)?`<p><b>למה בתהליך:</b> ${esc(why1(s))}</p>`:''}<p><b>המטרה:</b> ${esc(s.goal)}</p>${s.finding?`<p><b>התוצאה:</b> ${esc(s.finding)}</p>`:''}${loose.length?`<div class="pics">${loose.map(fig).join('')}</div>`:''}${full.map(r=>{const g=img.filter(f=>f.row===r.id);return `<div class="rw"><h3>${esc(r.part)}</h3>${r.result?`<p class="txt">${esc(r.result)}</p>`:''}${g.length?`<div class="pics">${g.map(fig).join('')}</div>`:''}</div>`}).join('')}${plan.length?`<p style="margin-top:10px"><b>עוד לפנינו:</b> ${plan.map(r=>esc(r.part)).join(', ')}.</p>`:''}</section>`}).join('')+
   `<section class="ps"><h2>מושגים</h2>${termsHTML('h3')}</section>`);
 }
 /* For the owner, once: turns a GitHub key that can only write to the files repository into an edit link. */
@@ -394,7 +397,7 @@ const PREFS=[['size','גודל הטקסט',{0:'רגיל',1:'גדול',2:'גדו�
 const FORM={
   a11y:()=>head('נגישות')+PREFS.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="seg" style="--k:${Object.keys(o).length}">${Object.entries(o).map(([v,n])=>`<label><input type="radio" name="p-${k}" data-pref="${k}" value="${v}"${String(pref[k])===v?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>`).join('')+'<p class="none" style="font-size:15px">הבחירה נשמרת במכשיר הזה. אפשר לעבור בין הכפתורים עם Tab, ובין השקפים עם החצים.</p><div class="row"><button type="button" class="btn main" data-act="close">סגירה</button><button type="button" class="btn" data-act="reset">חזרה לרגיל</button></div>',
   meta:()=>{const m=S.meta;return head('פרטי הפרויקט')+`<label>שם הפרויקט<input id="m-title" required value="${esc(m.title)}"></label><label>השם הרשמי או משפט הסבר<textarea id="m-about">${esc(m.about)}</textarea></label><label>מגישים<input id="m-team" value="${esc(m.team)}"></label><label>מנחים<input id="m-advisors" value="${esc(m.advisors)}"></label><label>מוסד<input id="m-place" value="${esc(m.place)}"></label>`+btns('שמירה')},
-  stage:c=>{const s=stage(c.id)||{};return head(c.id?'עריכת הנושא':'נושא חדש')+`<label>שם קצר<input id="s-title" required maxlength="60" value="${esc(s.title)}"></label><label>המטרה, במשפט אחד<textarea id="s-goal">${esc(s.goal)}</textarea></label><label>התוצאה, במשפט אחד<textarea id="s-finding">${esc(s.finding)}</textarea></label><label>מה חסר באתר, כל דבר בשורה נפרדת<textarea id="s-missing">${esc(s.missing)}</textarea></label><label>מי ביצע<input id="s-who" value="${esc(s.who)}"></label><div class="two"><label>מתחיל<select class="in" id="s-from">${opt(months(s.from),s.from||'')}</select></label><label>מסתיים<select class="in" id="s-to">${opt(months(s.to),s.to||'')}</select></label></div><label>תאריך מדויק, אם יש<input id="s-when" value="${esc(s.when)}" placeholder="לדוגמה: 07.12.2026"></label><label>מצב<select class="in" id="s-status">${opt(ST,s.status||'todo')}</select></label>`+btns('שמירה',c.id&&'מחיקת הנושא',c.id?'<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>':'')},
+  stage:c=>{const s=stage(c.id)||{};return head(c.id?'עריכת הנושא':'נושא חדש')+`<label>שם קצר<input id="s-title" required maxlength="60" value="${esc(s.title)}"></label><label>המטרה, במשפט אחד<textarea id="s-goal">${esc(s.goal)}</textarea></label><label>התוצאה, במשפט אחד<textarea id="s-finding">${esc(s.finding)}</textarea></label><label>למה זה עדיין בתהליך, במשפט אחד<input id="s-why" maxlength="160" value="${esc(s.why)}"></label><label>מה נשאר להשלים, כל דבר בשורה נפרדת<textarea id="s-missing">${esc(s.missing)}</textarea></label><label>מי ביצע<input id="s-who" value="${esc(s.who)}"></label><div class="two"><label>מתחיל<select class="in" id="s-from">${opt(months(s.from),s.from||'')}</select></label><label>מסתיים<select class="in" id="s-to">${opt(months(s.to),s.to||'')}</select></label></div><label>תאריך מדויק, אם יש<input id="s-when" value="${esc(s.when)}" placeholder="לדוגמה: 07.12.2026"></label><label>מצב<select class="in" id="s-status">${opt(ST,s.status||'todo')}</select></label>`+btns('שמירה',c.id&&'מחיקת הנושא',c.id?'<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>':'')},
   row:c=>{const r=row(c.id)||{};return head('עריכת שלב')+`<label>שם קצר<input id="r-part" required maxlength="120" value="${esc(r.part)}"></label><label>התוצאה<textarea id="r-result">${esc(r.result)}</textarea></label>`+btns('שמירה','מחיקת השלב','<button type="button" class="btn" data-act="up">הזזה למעלה</button><button type="button" class="btn" data-act="down">הזזה למטה</button>')},
   attach:c=>{const f=file(c.file),l=!assets||(f&&last(f).url);return head(f?'גרסה חדשה: <bdi>'+esc(f.name)+'</bdi>':!c.stage?'העלאת קובץ':'צירוף ל'+(c.row?'שלב: '+esc(row(c.row)?.part):'נושא: '+esc(stage(c.stage)?.title)))+(!f&&!c.stage?`<label>לאיזה נושא?<select class="in" id="a-stage">${S.stages.map((s,i)=>`<option value="${esc(s.id)}">${i+1}. ${esc(s.title)}</option>`).join('')}</select></label>`:'')+`<div class="seg" style="margin-top:14px"><label><input type="radio" name="src" id="a-sfile" value="file"${l?'':' checked'}${assets?'':' disabled'}><span>קובץ מהמחשב</span></label><label><input type="radio" name="src" id="a-slink" value="link"${l?' checked':''}><span>קישור לקובץ</span></label></div>
     <label id="a-lf">קובץ<input type="file" id="a-file"></label><label id="a-ll">קישור מ-Google Drive או OneDrive<input type="url" id="a-url" dir="ltr" placeholder="https://"></label>
@@ -442,7 +445,7 @@ const top1=l=>Math.max(0,...l.map(x=>x.order||0))+1,val=i=>$('#'+i).value.trim()
 const strip=({id,...d})=>d;
 const SUBMIT={
   meta:()=>db.doc('site/meta').set({title:val('m-title'),about:val('m-about'),team:val('m-team'),advisors:val('m-advisors'),place:val('m-place')}),
-  stage:async c=>{const d={title:val('s-title'),goal:val('s-goal'),finding:val('s-finding'),missing:val('s-missing'),who:val('s-who'),when:val('s-when'),status:$('#s-status').value,from:val('s-from'),to:val('s-to')};if(d.from&&d.to&&mi(d.to)<mi(d.from))throw {say:'חודש הסיום מוקדם מחודש ההתחלה.'};if(d.to&&!d.from)throw {say:'בחר גם חודש התחלה.'};return c.id?db.doc('stages/'+c.id).update(d):db.collection('stages').doc().set({...d,order:top1(S.stages)})},
+  stage:async c=>{const d={title:val('s-title'),goal:val('s-goal'),finding:val('s-finding'),why:val('s-why'),missing:val('s-missing'),who:val('s-who'),when:val('s-when'),status:$('#s-status').value,from:val('s-from'),to:val('s-to')};if(d.from&&d.to&&mi(d.to)<mi(d.from))throw {say:'חודש הסיום מוקדם מחודש ההתחלה.'};if(d.to&&!d.from)throw {say:'בחר גם חודש התחלה.'};return c.id?db.doc('stages/'+c.id).update(d):db.collection('stages').doc().set({...d,order:top1(S.stages)})},
   row:c=>db.doc('rows/'+c.id).update({part:val('r-part'),result:val('r-result')}),
   file:c=>db.doc('files/'+c.id).update({name:val('f-name'),kind:$('#f-kind').value,note:val('f-note')}),
   attach:async c=>{
@@ -509,13 +512,17 @@ $('#skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
-  ({edit:()=>{edit=!edit;show();foot()},a11y:()=>form('a11y'),upload:()=>form('attach',{kind:'word'}),editlink,leave:()=>SITE.leave(),enter:()=>{location.hash='contents';location.reload()},makelink:()=>makelink(b),open:()=>openPdf(d.id,+d.v||0),reset:()=>{prefs(BASE);form('a11y')},share,wide,zoom:()=>zoom(b),print:()=>print(),prev:()=>turn(-1),next:()=>turn(1),meta:()=>form('meta'),'stage-new':()=>form('stage'),stage:()=>form('stage',{id:d.id}),row:()=>form('row',{id:d.id,focus:d.focus}),
+  ({edit:()=>{edit=!edit;show();foot()},a11y:()=>form('a11y'),upload:()=>form('attach',{kind:'word'}),editlink,leave:()=>SITE.leave(),enter:()=>{location.hash='contents';location.reload()},makelink:()=>makelink(b),open:()=>openPdf(d.id,+d.v||0),reset:()=>{prefs(BASE);form('a11y')},share,wide,zoom:()=>zoom(b),print:()=>print(),prev:()=>turn(-1),next:()=>turn(1),meta:()=>form('meta'),'stage-new':()=>form('stage'),stage:()=>form('stage',{id:d.id,focus:d.focus}),row:()=>form('row',{id:d.id,focus:d.focus}),
     attach:()=>form('attach',{stage:d.stage,row:d.row,kind:d.kind}),file:()=>form('file',{id:d.id}),view:()=>form('view',{id:d.id,v:+d.v||0}),
     version:()=>form('attach',{file:D.ctx.id}),close:()=>dlg.close(),del:remove,up:()=>move(-1),down:()=>move(1),save:()=>save(d.id,+d.v||0),
     copy:async()=>{try{await navigator.clipboard.writeText($('#code').textContent);b.textContent='הועתק'}catch{say('ההעתקה נחסמה. אפשר לסמן את הקוד ולהעתיק.')}}
   })[d.act]?.();
 });
-$('#topic').addEventListener('change',async e=>{if(e.target.id==='t-status')try{await db.doc('stages/'+view).update({status:e.target.value})}catch(x){$('#topic')._h='';show();toast(why(x));return}if(e.target.id==='t-status')toast('מצב הנושא נשמר: '+ST[e.target.value])});
+$('#topic').addEventListener('change',async e=>{const k=e.target.dataset.left;if(k!=null){
+    const l=left(stage(view)),b=e.target;l[k].ok=b.checked;b.disabled=true;
+    try{await db.doc('stages/'+view).update({missing:l.map(m=>(m.ok?'✓ ':'')+m.t).join('\n')});toast(l.every(m=>m.ok)?'כל הרשימה הושלמה. אפשר לשנות את המצב ל"הושלם", מתחת לכותרת.':'נשמר')}catch(x){$('#topic')._h='';show();toast(why(x))}
+    return}
+  if(e.target.id==='t-status')try{await db.doc('stages/'+view).update({status:e.target.value})}catch(x){$('#topic')._h='';show();toast(why(x));return}if(e.target.id==='t-status')toast('מצב הנושא נשמר: '+ST[e.target.value])});
 $('#quick').addEventListener('submit',async e=>{
   e.preventDefault();const i=$('#q-new'),t=i.value.trim(),s=view;if(!t)return i.focus();
   i.value='';try{await db.collection('rows').doc().set({stage:s,part:t,result:'',order:top1(S.rows.filter(r=>r.stage===s))})}catch(x){i.value=t;toast(why(x))}i.focus();
